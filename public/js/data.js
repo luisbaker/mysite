@@ -1,10 +1,10 @@
 /**
  * ============================================================================
- * DONNÉES CENTRALISÉES DU PORTFOLIO BTS SIO (E4 / E5 / E6)
+ * DONNÉES CENTRALISÉES DU PORTFOLIO BTS SIO (E5 / E6 / E7)
  * ============================================================================
  * Modifiez uniquement ce fichier pour mettre à jour l'ensemble du site :
  * profil, formation BTS SIO (Ingetis Paris), compétences, expériences/alternance,
- * réalisations professionnelles (fiches E5/E6), tableau de synthèse,
+ * réalisations professionnelles (E5 / E6), tableau de synthèse,
  * veille technologique et CV.
  */
 
@@ -27,7 +27,7 @@ const PORTFOLIO_DATA = {
         entrepriseUrl: "https://bouchecousue.com",
         localisation: "Paris (Île-de-France)",
         accroche: "Étudiant en BTS SIO option SISR chez Ingetis (Paris 5e) et alternant technicien systèmes et réseaux chez BoucheCousue, intégrateur IT à Paris (10e). Je participe à la conception, au déploiement et à l'exploitation des réseaux, du Wi-Fi, de la fibre optique et des infrastructures systèmes de clients professionnels.",
-        cvPdf: "docs/CV_Luis_Ferreira.pdf",
+        cvPdf: "", // Déposez votre CV dans public/docs/ et indiquez son chemin ici
         tableauSynthesePdf: "docs/tableau-de-synthese-e5.pdf",
         tableauSyntheseImg: "docs/tableau-de-synthese-e5.png",
         email: "iluisferreira1516@gmail.com",
@@ -113,27 +113,27 @@ const PORTFOLIO_DATA = {
         ],
         epreuves: [
             {
-                code: "Épreuve E4",
+                code: "Épreuve E5",
                 intitule: "Support et mise à disposition de services informatiques",
                 blocLie: "Bloc 1 (Tronc commun SISR & SLAM)",
                 coefficient: "Coeff. 4",
-                modalite: "Oral de 40 min appuyé sur le portfolio et le tableau de synthèse",
-                description: "Évalue l'aptitude du candidat à gérer le patrimoine informatique, répondre aux incidents, travailler en mode projet, mettre à disposition des services, développer la présence en ligne et organiser son développement professionnel (veille technologique et identité numérique) à partir du tableau de synthèse officiel."
-            },
-            {
-                code: "Épreuve E5",
-                intitule: "Administration des systèmes et des réseaux (Option SISR)",
-                blocLie: "Bloc 2 (Spécialité SISR)",
-                coefficient: "Coeff. 4",
-                modalite: "Oral & Pratique sur deux expressions de besoins",
-                description: "Valide les compétences métier de l'option SISR : conception, installation, test, déploiement, exploitation, dépannage et supervision d'une solution d'infrastructure système et réseau."
+                modalite: "Oral appuyé sur le portfolio et le tableau de synthèse",
+                description: "Évalue l'aptitude du candidat à gérer le patrimoine informatique, répondre aux incidents, travailler en mode projet, mettre à disposition des services, développer la présence en ligne et organiser son développement professionnel (veille technologique et identité numérique), à partir des réalisations recensées dans le tableau de synthèse officiel. C'est l'épreuve à laquelle ce portfolio sert de support."
             },
             {
                 code: "Épreuve E6",
+                intitule: "Administration des systèmes et des réseaux (Option SISR)",
+                blocLie: "Bloc 2 (Spécialité SISR)",
+                coefficient: "Coeff. 4",
+                modalite: "Épreuve pratique appuyée sur le dossier professionnel (fiches de réalisation)",
+                description: "Valide les compétences métier de l'option SISR : conception, installation, test, déploiement, exploitation, dépannage et supervision d'une solution d'infrastructure système et réseau."
+            },
+            {
+                code: "Épreuve E7",
                 intitule: "Cybersécurité des services informatiques",
                 blocLie: "Bloc 3 (Transversal adapté à l'option SISR)",
                 coefficient: "Coeff. 4",
-                modalite: "Écrit de 4h / Dossier et soutenance des réalisations",
+                modalite: "Épreuve écrite de 4 heures",
                 description: "Évalue la capacité à protéger les données personnelles, préserver l'identité numérique, sécuriser les équipements et usages, garantir la disponibilité/intégrité/confidentialité (DIC) et assurer la cybersécurité d'une infrastructure réseau."
             }
         ]
@@ -382,7 +382,7 @@ const PORTFOLIO_DATA = {
     ],
 
     // ------------------------------------------------------------------------
-    // 6. RÉALISATIONS PROFESSIONNELLES (CŒUR DES ÉPREUVES E4 / E5 / E6)
+    // 6. RÉALISATIONS PROFESSIONNELLES (CŒUR DES ÉPREUVES E5 / E6)
     // ------------------------------------------------------------------------
     realisations: [
         {
@@ -436,7 +436,8 @@ const PORTFOLIO_DATA = {
                 { titre: "Segmentation VLAN & Supervision Cloud", legende: "Séparation des flux utilisateurs, invités et équipements techniques." }
             ],
             liens: {
-                docPdf: "docs/dossier-technique-siege-lan.pdf",
+                docPdf: "", // Déposez le PDF dans public/docs/ et indiquez son chemin ici
+                docOral: true,
                 siteExterne: "",
                 github: ""
             }
@@ -491,7 +492,8 @@ const PORTFOLIO_DATA = {
                 { titre: "Recette du lien 100G & Routage inter-sites", legende: "Validation de la synchronisation optique et de l'isolation des domaines de diffusion." }
             ],
             liens: {
-                docPdf: "docs/dossier-technique-liaison-100g.pdf",
+                docPdf: "", // Déposez le PDF dans public/docs/ et indiquez son chemin ici
+                docOral: true,
                 siteExterne: "",
                 github: ""
             }
@@ -548,7 +550,8 @@ const PORTFOLIO_DATA = {
                 { titre: "Cartographie d'audit Wi-Fi (Heatmap)", legende: "Analyse de couverture radio et optimisation des canaux en environnement dense." }
             ],
             liens: {
-                docPdf: "docs/dossier-technique-infogerance.pdf",
+                docPdf: "", // Déposez le PDF dans public/docs/ et indiquez son chemin ici
+                docOral: true,
                 siteExterne: "https://bouchecousue.com",
                 github: ""
             }
@@ -597,7 +600,8 @@ const PORTFOLIO_DATA = {
                 { titre: "Interface publique mirror.bakertelekom.fr", legende: "Accès direct aux dépôts synchronisés et suivi de l'état du miroir." }
             ],
             liens: {
-                docPdf: "docs/dossier-technique-mirror.pdf",
+                docPdf: "", // Déposez le PDF dans public/docs/ et indiquez son chemin ici
+                docOral: true,
                 siteExterne: "https://mirror.bakertelekom.fr",
                 github: ""
             }
@@ -647,7 +651,8 @@ const PORTFOLIO_DATA = {
                 { titre: "Architecture Proxmox VE & Isolation des VM/LXC", legende: "Cloisonnement des services applicatifs, reverse-proxy TLS et sauvegardes planifiées." }
             ],
             liens: {
-                docPdf: "docs/dossier-technique-proxmox.pdf",
+                docPdf: "", // Déposez le PDF dans public/docs/ et indiquez son chemin ici
+                docOral: true,
                 siteExterne: "",
                 github: ""
             }
@@ -955,7 +960,7 @@ const PORTFOLIO_DATA = {
         editeur: "Luis Ferreira — Étudiant en BTS SIO option SISR (École Ingetis Paris 5e)",
         contact: "iluisferreira1516@gmail.com",
         hebergeur: "GitHub Pages (GitHub, Inc. — 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA) / Koyeb (Koyeb SAS, Paris, France)",
-        objet: "Portfolio personnel et pédagogique réalisé dans le cadre des épreuves professionnelles (E4, E5, E6) du BTS Services Informatiques aux Organisations (SIO).",
+        objet: "Portfolio personnel et pédagogique réalisé dans le cadre des épreuves professionnelles (E5, E6, E7) du BTS Services Informatiques aux Organisations (SIO).",
         donneesPersonnelles: "Ce site ne dépose aucun cookie publicitaire ou de pistage. Le seul stockage local (localStorage) sert à mémoriser votre préférence d'affichage (thème clair ou sombre). Les données saisies dans le formulaire de contact servent exclusivement à répondre à votre message.",
         proprieteIntellectuelle: "L'ensemble des textes, schémas et codes sources de ce portfolio sont la propriété de Luis Ferreira (licence MIT). Les marques citées (Ingetis, BoucheCousue, Cisco Meraki, Ubiquiti, Proxmox) appartiennent à leurs propriétaires respectifs."
     }

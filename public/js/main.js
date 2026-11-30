@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * LOGIQUE INTERACTIVE DU PORTFOLIO BTS SIO (E4 / E5 / E6)
+ * LOGIQUE INTERACTIVE DU PORTFOLIO BTS SIO (E5 / E6 / E7)
  * ============================================================================
  * Ce script exploite l'objet global PORTFOLIO_DATA (défini dans js/data.js)
  * pour rendre dynamiquement les sections, gérer les filtres, le mode clair/sombre,
@@ -139,7 +139,7 @@ function renderHeroAndAbout() {
     }
 }
 
-/* --- 2.2 Section BTS SIO (Options & Épreuves E4, E5, E6) --- */
+/* --- 2.2 Section BTS SIO (Options & Épreuves E5, E6, E7) --- */
 function renderBtsSio() {
     const { btsSio } = PORTFOLIO_DATA;
 
@@ -372,7 +372,7 @@ function renderRealisations(filterCat = "all", filterTech = "all") {
                 </div>
                 <div class="project-meta-badges">
                     <span class="realisation-client">${r.categorieLabel}</span>
-                    ${r.dansTableauSynthese ? `<span class="e5-badge" title="Présent dans le tableau de synthèse officiel"><i class="fas fa-table"></i> Dossier E5/E6</span>` : ""}
+                    ${r.dansTableauSynthese ? `<span class="e5-badge" title="Présent dans le tableau de synthèse officiel"><i class="fas fa-table"></i> Tableau de synthèse E5</span>` : ""}
                 </div>
             </div>
             <div class="project-content">
@@ -391,7 +391,7 @@ function renderRealisations(filterCat = "all", filterTech = "all") {
                 </div>
                 <div class="project-actions">
                     <button type="button" class="btn btn-primary btn-sm" data-open-modal="${r.id}">
-                        <i class="fas fa-folder-open"></i> Ouvrir la fiche détaillée E6
+                        <i class="fas fa-folder-open"></i> Ouvrir la fiche détaillée
                     </button>
                     ${r.liens.siteExterne ? `
                         <a href="${r.liens.siteExterne}" target="_blank" rel="noopener" class="project-link-url" title="Ouvrir le lien externe">
@@ -514,13 +514,22 @@ function openRealisationModal(realisationId) {
                 <h3><i class="fas fa-flag-checkered"></i> 7. Résultats obtenus & Bilan</h3>
                 <p>${r.resultats}</p>
                 ${r.captures && r.captures.length ? `
+                    <h4 class="preuves-title"><i class="fas fa-paperclip" aria-hidden="true"></i> Preuves &amp; livrables</h4>
                     <div class="captures-preview">
-                        ${r.captures.map(c => `
+                        ${r.captures.map(c => c.image ? `
+                            <figure class="capture-figure">
+                                <a href="${c.image}" target="_blank" rel="noopener">
+                                    <img src="${c.image}" alt="${c.titre}" loading="lazy">
+                                </a>
+                                <figcaption><strong>${c.titre}</strong><small>${c.legende}</small></figcaption>
+                            </figure>
+                        ` : `
                             <div class="capture-card">
-                                <i class="fas fa-diagram-project"></i>
+                                <i class="fas fa-diagram-project" aria-hidden="true"></i>
                                 <div>
                                     <strong>${c.titre}</strong>
                                     <small>${c.legende}</small>
+                                    <em class="capture-oral">Présenté au jury lors de l'oral</em>
                                 </div>
                             </div>
                         `).join("")}
@@ -549,8 +558,14 @@ function openRealisationModal(realisationId) {
         <div class="modal-footer-actions">
             ${r.liens.docPdf ? `
                 <a href="${r.liens.docPdf}" target="_blank" rel="noopener" class="btn btn-primary">
-                    <i class="fas fa-file-pdf"></i> Consulter le justificatif / Tableau E5 (PDF)
+                    <i class="fas fa-file-pdf"></i> Consulter le dossier technique (PDF)
                 </a>
+            ` : ""}
+            ${!r.liens.docPdf && r.liens.docOral ? `
+                <p class="doc-oral-note">
+                    <i class="fas fa-user-tie" aria-hidden="true"></i>
+                    Dossier technique détaillé (schémas, configurations, recette) présenté au jury lors de l'oral : infrastructure client confidentielle.
+                </p>
             ` : ""}
             ${r.liens.siteExterne ? `
                 <a href="${r.liens.siteExterne}" target="_blank" rel="noopener" class="btn btn-secondary">
