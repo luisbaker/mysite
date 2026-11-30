@@ -58,7 +58,8 @@ REALISATIONS = {
         ("Liaison L3 inter-sites à 100 Gb/s sur fibre dédiée (Paris – Montreuil) – BoucheCousue", ["B1.4", "B1.5"]),
         ("Audits Wi-Fi sur site : sonde radio, cartes de couverture, plan de fréquences – BoucheCousue", ["B1.1", "B1.2"]),
         ("Réseaux de coworkings : Wi-Fi haute densité et cloisonnement entre entreprises – BoucheCousue", ["B1.1", "B1.5"]),
-        ("Liens FTTH/FTTO avec bascule automatique sur secours 4G/5G – BoucheCousue", ["B1.1", "B1.5"]),
+        ("Câblage et mise en service de liens FTTO/FTTH avec les opérateurs IELO et Appliwave, secours 4G/5G – BoucheCousue", ["B1.1", "B1.5"]),
+        ("Support N2 réseau et correction des stratégies Intune de Windows Update – BoucheCousue", ["B1.1", "B1.2"]),
     ],
 }
 

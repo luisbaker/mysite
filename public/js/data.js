@@ -323,7 +323,7 @@ const PORTFOLIO_DATA = {
         { nom: "Linux (Debian / Ubuntu Server)", categorie: "systeme", niveau: 90, detail: "Administration CLI, systemd, NGINX/Apache, rsync, durcissement SSH", icone: "fab fa-linux" },
         { nom: "Proxmox VE (Virtualisation KVM / LXC)", categorie: "systeme", niveau: 85, detail: "Gestion d'hyperviseur dédié, bridge réseau VM, snapshots & sauvegardes", icone: "fas fa-cubes" },
         { nom: "Windows & Stockage NAS Synology", categorie: "systeme", niveau: 85, detail: "Déploiement postes, partages SMB/NFS, RAID et sauvegardes", icone: "fas fa-hdd" },
-        { nom: "Microsoft 365 & Jamf (MDM Apple)", categorie: "systeme", niveau: 80, detail: "Administration des comptes, flotte macOS/iOS et support utilisateurs", icone: "fas fa-laptop-medical" },
+        { nom: "Microsoft 365, Intune & Jamf (MDM)", categorie: "systeme", niveau: 80, detail: "Administration des comptes, stratégies Intune (Windows Update), flotte macOS/iOS et support utilisateurs", icone: "fas fa-laptop-medical" },
 
         // Catégorie : Cybersécurité & Sûreté
         { nom: "Pare-feux, ACL & Isolation Réseau", categorie: "securite", niveau: 85, detail: "Filtrage inter-VLAN, cloisonnement coworkings & réseaux invités", icone: "fas fa-shield-alt" },
@@ -354,9 +354,11 @@ const PORTFOLIO_DATA = {
                 "Participation à des interconnexions inter-sites en niveau 3 (routage L3) à 100 Gb/s en Île-de-France via fibre optique dédiée.",
                 "Réalisation d'audits Wi-Fi sur site avec sonde radio : génération de cartes de couverture (heatmaps) et préconisations d'implantation et de plan de fréquences.",
                 "Conception et exploitation de réseaux de coworkings et lieux ouverts au public : Wi-Fi haute densité et cloisonnement sécurisé entre entreprises résidentes.",
-                "Mise en service de liens fibre FTTH/FTTO avec bascule automatique (failover) sur secours 4G/5G."
+                "Câblage et mise en service de liens fibre FTTO/FTTH avec les opérateurs partenaires de BoucheCousue (IELO, Appliwave), avec bascule automatique (failover) sur secours 4G/5G.",
+                "Support technique N2 réseau : diagnostic et résolution des incidents escaladés (connectivité, Wi-Fi, VLAN, liens opérateurs).",
+                "Correction des stratégies Microsoft Intune de Windows Update sur le parc des clients (anneaux de mise à jour, conformité des postes)."
             ],
-            technologies: ["Cisco Meraki", "Ubiquiti UniFi", "Fibre 100 Gb/s", "Routage L3", "FTTO / FTTH / 5G", "Audit Wi-Fi", "VLAN"],
+            technologies: ["Cisco Meraki", "Ubiquiti UniFi", "Fibre 100 Gb/s", "Routage L3", "FTTO / FTTH / 5G", "IELO / Appliwave", "Microsoft Intune", "Audit Wi-Fi", "VLAN"],
             competencesMobilisees: ["B1.1", "B1.2", "B1.4", "B1.5", "B2.1", "B2.2", "B2.3", "B3.4", "B3.5"]
         },
         {
@@ -779,7 +781,8 @@ const PORTFOLIO_DATA = {
         {"titre": "Liaison L3 inter-sites à 100 Gb/s sur fibre dédiée (Paris – Montreuil)", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-liaison-100g", "competences": ["B1.4", "B1.5"]},
         {"titre": "Audits Wi-Fi sur site : sonde radio, cartes de couverture, plan de fréquences", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.2"]},
         {"titre": "Réseaux de coworkings : Wi-Fi haute densité et cloisonnement entre entreprises", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": null, "competences": ["B1.1", "B1.5"]},
-        {"titre": "Liens FTTH/FTTO avec bascule automatique sur secours 4G/5G", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.5"]}
+        {"titre": "Câblage et mise en service de liens FTTO/FTTH avec les opérateurs IELO et Appliwave, secours 4G/5G", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.5"]},
+        {"titre": "Support N2 réseau et correction des stratégies Intune de Windows Update", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.2"]}
     ],
 
     // ------------------------------------------------------------------------
