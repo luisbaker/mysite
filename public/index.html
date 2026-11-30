@@ -1,529 +1,146 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Balises Meta SEO & Référencement -->
-    <title>Luis Ferreira — Portfolio BTS SIO option SISR (Ingetis Paris · BoucheCousue)</title>
-    <meta name="description" content="Portfolio BTS SIO option SISR de Luis Ferreira, étudiant à Ingetis Paris et alternant technicien systèmes et réseaux chez BoucheCousue : réalisations professionnelles E5/E6, tableau de synthèse, compétences, veille Wi-Fi 7 et CV.">
-    <meta name="keywords" content="Luis Ferreira, BTS SIO, SISR, Ingetis, E5, E6, portfolio, alternance, BoucheCousue, réseau, WiFi 7, Meraki, UniFi, Linux, Proxmox, télécoms">
+    <title>Luis Ferreira, portfolio BTS SIO option SISR</title>
+    <meta name="description" content="Portfolio de Luis Ferreira, BTS SIO option SISR à Ingetis Paris, alternant technicien systèmes et réseaux chez BoucheCousue : réalisations, tableau de synthèse E5, veille Wi-Fi 7 et CV.">
     <meta name="author" content="Luis Ferreira">
     <meta name="robots" content="index, follow">
-
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Luis Ferreira — Portfolio BTS SIO SISR (Ingetis Paris)">
-    <meta property="og:description" content="Support de l'épreuve E5 (et des réalisations E6) du BTS SIO option SISR — Étudiant chez Ingetis Paris & Alternant chez BoucheCousue.">
+    <meta property="og:title" content="Luis Ferreira, portfolio BTS SIO SISR">
+    <meta property="og:description" content="Réalisations en réseau, Wi-Fi et fibre optique, tableau de synthèse E5 et veille technologique.">
+    <meta name="theme-color" content="#ffffff">
 
-    <!-- Préconnexion Google Fonts & FontAwesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-
-    <!-- Typographies Inter & JetBrains Mono -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Feuille de style principale -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Lien d'évitement pour l'accessibilité clavier -->
-    <a href="#home" class="skip-link">Aller au contenu principal</a>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <!-- ====================================================================
-         BARRE DE NAVIGATION FIXE
-         ==================================================================== -->
-    <header>
-        <nav class="navbar" aria-label="Navigation principale">
-            <div class="nav-container">
-                <a href="#home" class="nav-logo" aria-label="Accueil Luis Ferreira">
-                    <span class="logo-text">LF</span>
-                    <span class="logo-badge">BTS SIO · SISR</span>
-                </a>
+    <div class="layout">
+        <!-- Sommaire latéral (barre du haut sur mobile) -->
+        <header class="sidebar">
+            <a class="id-block" href="#haut">
+                <span class="id-name">Luis Ferreira</span>
+                <span class="id-role">BTS SIO option SISR</span>
+            </a>
 
-                <ul class="nav-menu" id="nav-menu">
-                    <li><a href="#home" class="nav-link active">Accueil</a></li>
-                    <li><a href="#about" class="nav-link">À propos</a></li>
-                    <li><a href="#bts-sio" class="nav-link">BTS SIO</a></li>
-                    <li><a href="#skills" class="nav-link">Compétences</a></li>
-                    <li><a href="#synthese" class="nav-link">Synthèse</a></li>
-                    <li><a href="#alternance" class="nav-link">Alternance</a></li>
-                    <li><a href="#projects" class="nav-link">Réalisations</a></li>
-                    <li><a href="#veille" class="nav-link">Veille</a></li>
-                    <li><a href="#cv" class="nav-link">CV</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
+            <nav class="toc" aria-label="Sommaire">
+                <details class="toc-mobile">
+                    <summary>Sommaire</summary>
+                    <ol class="toc-list" data-toc></ol>
+                </details>
+                <ol class="toc-list toc-desktop" data-toc></ol>
+            </nav>
 
-                <div class="nav-actions">
-                    <!-- Bouton Mode Clair / Sombre mémorisé dans localStorage -->
-                    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Activer le mode clair" title="Changer de thème (Clair / Sombre)">
-                        <i class="fas fa-sun" aria-hidden="true"></i>
-                    </button>
+            <ul class="side-links">
+                <li><a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener">Tableau de synthèse (PDF)</a></li>
+                <li><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a data-link="github" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </header>
 
-                    <!-- Menu Burger Mobile -->
-                    <button type="button" class="hamburger" id="hamburger-btn" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="nav-menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <!-- ================================================================
-             1. SECTION ACCUEIL (HERO SANS PHOTO + TERMINAL INTERACTIF)
-             ================================================================ -->
-        <section id="home" class="hero">
-            <div class="hero-container">
-                <div class="hero-content">
-                    <div class="greeting">
-                        <span class="greeting-text">Portfolio Officiel BTS SIO (Réforme 2020)</span>
-                        <span class="option-pill"><i class="fas fa-server"></i> Option SISR · École Ingetis Paris · Session 2026</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        <span class="highlight">Luis Ferreira</span>
-                    </h1>
-                    <p class="hero-subtitle">Étudiant en BTS SIO option SISR à Ingetis Paris · Alternant Technicien Systèmes &amp; Réseaux</p>
-                    <p class="hero-description">
-                        Alternant technicien systèmes et réseaux chez <strong><a href="https://bouchecousue.com" target="_blank" rel="noopener" class="inline-link">BoucheCousue</a></strong>, intégrateur IT à Paris (10<sup>e</sup>), dans le cadre de mon BTS SIO chez <strong><a href="https://www.ingetis.com" target="_blank" rel="noopener" class="inline-link">Ingetis</a></strong> (Paris 5<sup>e</sup>). Je participe à la conception, au déploiement et à l'exploitation des réseaux LAN/L3, du Wi-Fi haute densité, des liaisons fibre optique et des infrastructures systèmes de clients professionnels.
-                    </p>
-
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn btn-primary">
-                            <i class="fas fa-network-wired"></i> Voir mes réalisations
-                        </a>
-                        <a href="#cv" class="btn btn-secondary">
-                            <i class="fas fa-id-card"></i> Voir mon CV
-                        </a>
-                        <a href="#synthese" class="btn btn-outline">
-                            <i class="fas fa-table"></i> Tableau de synthèse
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Fenêtre Terminal avec effet machine à écrire -->
-                <div class="hero-visual">
-                    <div class="code-window" role="region" aria-label="Terminal de présentation">
-                        <div class="window-header">
-                            <div class="window-buttons" aria-hidden="true">
-                                <span class="btn-red"></span>
-                                <span class="btn-yellow"></span>
-                                <span class="btn-green"></span>
-                            </div>
-                            <span class="window-title">luis@sisr: ~/ingetis-portfolio</span>
-                        </div>
-                        <div class="window-content" id="terminal-lines">
-                            <!-- Rendu dynamique par js/main.js à partir de js/data.js -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             1 bis. ACCÈS RAPIDE JURY (Épreuve E5 — documents et sections clés)
-             ================================================================ -->
-        <section id="jury" class="jury-section" aria-labelledby="jury-title">
-            <div class="container">
-                <div class="jury-panel">
-                    <div class="jury-head">
-                        <span class="jury-kicker"><i class="fas fa-user-graduate" aria-hidden="true"></i> Espace jury · Épreuve E5</span>
-                        <h2 id="jury-title">Accès rapide aux éléments de l'épreuve</h2>
-                        <p>BTS SIO option SISR · Ingetis Paris · Alternance BoucheCousue · Session 2026</p>
-                    </div>
-                    <ol class="jury-links">
-                        <li>
-                            <a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener">
-                                <span class="jury-num">01</span>
-                                <i class="fas fa-table" aria-hidden="true"></i>
-                                <strong>Tableau de synthèse</strong>
-                                <small>Modèle officiel E5 (PDF)</small>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#projects">
-                                <span class="jury-num">02</span>
-                                <i class="fas fa-network-wired" aria-hidden="true"></i>
-                                <strong>Réalisations</strong>
-                                <small>Fiches détaillées et compétences validées</small>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#veille">
-                                <span class="jury-num">03</span>
-                                <i class="fas fa-satellite-dish" aria-hidden="true"></i>
-                                <strong>Veille technologique</strong>
-                                <small>Wi-Fi 7 (IEEE 802.11be) : méthode et sources</small>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#cv">
-                                <span class="jury-num">04</span>
-                                <i class="fas fa-id-card" aria-hidden="true"></i>
-                                <strong>CV &amp; parcours</strong>
-                                <small>Formation Ingetis et alternance</small>
-                            </a>
-                        </li>
-                    </ol>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             2. SECTION À PROPOS (Parcours Ingetis + BoucheCousue, objectifs, qualités)
-             ================================================================ -->
-        <section id="about" class="about">
-            <div class="container">
-                <h2 class="section-title">À propos de moi</h2>
-                <p class="section-intro">Présentation, parcours en alternance chez Ingetis Paris et BoucheCousue, objectifs professionnels et qualités mises en œuvre sur le terrain.</p>
-
-                <div class="about-content">
-                    <div class="about-text" id="about-presentation">
-                        <!-- Rendu dynamique depuis PORTFOLIO_DATA.aPropos -->
-                    </div>
-
-                    <div class="info-grid" id="about-info-grid">
-                        <!-- Cartes École Ingetis, Entreprise BoucheCousue, Spécialités, Intérêts -->
-                    </div>
-
-                    <h3 class="sub-title">Mes qualités professionnelles</h3>
-                    <div class="qualites-grid" id="about-qualites-grid">
-                        <!-- Cartes Qualités -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             3. SECTION BTS SIO (Options SISR/SLAM, 3 Blocs & Épreuves E5/E6/E7)
-             ================================================================ -->
-        <section id="bts-sio" class="bts-section">
-            <div class="container">
-                <h2 class="section-title">Le BTS SIO chez Ingetis Paris (Réforme 2020)</h2>
-                <p class="section-intro" id="bts-intro"></p>
-
-                <h3 class="sub-title">Les deux spécialités du diplôme</h3>
-                <div class="bts-options-grid" id="bts-options-grid">
-                    <!-- Cartes SISR (mise en avant) et SLAM -->
-                </div>
-
-                <h3 class="sub-title">Les épreuves professionnelles (E5, E6, E7) &amp; les 3 blocs</h3>
-                <div class="epreuves-grid" id="bts-epreuves-grid">
-                    <!-- Cartes E5, E6, E7 -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             4. SECTION COMPÉTENCES (Blocs 1, 2 SISR, 3 + Jauges filtrables)
-             ================================================================ -->
-        <section id="skills" class="skills">
-            <div class="container">
-                <h2 class="section-title">Compétences du référentiel &amp; Stack technique</h2>
-                <p class="section-intro">Les compétences officielles des 3 blocs du référentiel BTS SIO (option SISR) ainsi que mes compétences techniques évaluées par domaine.</p>
-
-                <!-- Les 3 blocs officiels du référentiel -->
-                <div class="bloc-grid" id="referentiel-blocs-grid">
-                    <!-- Rendu dynamique de Bloc 1 (6 compétences), Bloc 2 SISR (3 compétences), Bloc 3 (5 compétences) -->
-                </div>
-
-                <!-- Compétences techniques filtrables par catégorie -->
-                <h3 class="sub-title">Compétences techniques &amp; Outils</h3>
-                <div class="filter-bar" role="tablist" aria-label="Filtrer les compétences techniques par catégorie">
-                    <button type="button" class="filter-btn active" data-skill-filter="all">Toutes</button>
-                    <button type="button" class="filter-btn" data-skill-filter="reseau"><i class="fas fa-network-wired"></i> Réseaux &amp; Fibre</button>
-                    <button type="button" class="filter-btn" data-skill-filter="wifi"><i class="fas fa-wifi"></i> Wi-Fi &amp; Radio</button>
-                    <button type="button" class="filter-btn" data-skill-filter="systeme"><i class="fas fa-server"></i> Systèmes &amp; Proxmox</button>
-                    <button type="button" class="filter-btn" data-skill-filter="securite"><i class="fas fa-shield-alt"></i> Cybersécurité &amp; Sûreté</button>
-                    <button type="button" class="filter-btn" data-skill-filter="code"><i class="fas fa-terminal"></i> Scripts &amp; IoT</button>
-                </div>
-
-                <div class="skills-gauges-grid" id="tech-skills-grid">
-                    <!-- Jauges interactives générées par js/main.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             5. SECTION TABLEAU DE SYNTHÈSE (Interactif + PDF officiel)
-             ================================================================ -->
-        <section id="synthese" class="synthese">
-            <div class="container">
-                <h2 class="section-title">Tableau de synthèse officiel</h2>
-                <p class="section-intro">
-                    Croisement de mes réalisations professionnelles (en lignes) avec les 6 compétences du Bloc 1 du référentiel BTS SIO (en colonnes).
-                    <strong>Cliquez sur une réalisation dans le tableau pour ouvrir directement sa fiche détaillée.</strong>
+        <main id="contenu" class="content">
+            <!-- En-tête : identité + panneau de brassage des réalisations -->
+            <section id="haut" class="intro" aria-labelledby="intro-title">
+                <h1 id="intro-title">Luis Ferreira</h1>
+                <p class="intro-lede">
+                    Technicien systèmes et réseaux en alternance chez
+                    <a href="https://bouchecousue.com" target="_blank" rel="noopener">BoucheCousue</a>,
+                    en BTS SIO option SISR à <a href="https://www.ingetis.com" target="_blank" rel="noopener">Ingetis Paris</a>.
+                    Je déploie et j'exploite des réseaux LAN, Wi-Fi et fibre pour des entreprises parisiennes.
                 </p>
 
-                <div class="table-wrapper">
-                    <table class="synthese-table">
-                        <thead>
-                            <tr>
-                                <th scope="col">Réalisation professionnelle</th>
-                                <th scope="col">Cadre</th>
-                                <th scope="col">Période</th>
-                                <th scope="col" title="B1.1 — Gérer le patrimoine informatique">B1.1<br>Patrimoine</th>
-                                <th scope="col" title="B1.2 — Répondre aux incidents et aux demandes d'assistance et d'évolution">B1.2<br>Incidents</th>
-                                <th scope="col" title="B1.3 — Développer la présence en ligne de l'organisation">B1.3<br>Présence en ligne</th>
-                                <th scope="col" title="B1.4 — Travailler en mode projet">B1.4<br>Mode projet</th>
-                                <th scope="col" title="B1.5 — Mettre à disposition des utilisateurs un service informatique">B1.5<br>Mise à dispo</th>
-                                <th scope="col" title="B1.6 — Organiser son développement professionnel">B1.6<br>Dév. pro</th>
-                            </tr>
-                        </thead>
-                        <tbody id="synthese-tbody">
-                            <!-- Lignes interactives générées depuis PORTFOLIO_DATA.tableauSynthese -->
-                        </tbody>
-                    </table>
-                </div>
+                <figure class="patch-panel" aria-labelledby="panel-caption">
+                    <ol class="ports" data-ports></ol>
+                    <figcaption id="panel-caption">
+                        Mes réalisations, une par port, dans l'ordre du code couleur des fibres. Choisissez-en une pour lire sa fiche.
+                    </figcaption>
+                </figure>
+            </section>
 
-                <p class="synthese-legend">
-                    <strong>Légende Bloc 1 :</strong> B1.1 : Gérer le patrimoine informatique · B1.2 : Répondre aux incidents et aux demandes d'assistance et d'évolution · B1.3 : Développer la présence en ligne de l'organisation · B1.4 : Travailler en mode projet · B1.5 : Mettre à disposition des utilisateurs un service informatique · B1.6 : Organiser son développement professionnel.
+            <section id="presentation" aria-labelledby="presentation-title">
+                <h2 id="presentation-title">Présentation</h2>
+                <div class="prose" data-presentation></div>
+                <h3>Après le BTS</h3>
+                <p class="prose" data-objectifs></p>
+            </section>
+
+            <section id="synthese" aria-labelledby="synthese-title">
+                <h2 id="synthese-title">Tableau de synthèse</h2>
+                <p class="prose">
+                    Les réalisations présentées pour l'épreuve E5, croisées avec les six compétences du bloc 1.
+                    La version officielle est disponible en <a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener">PDF</a>.
                 </p>
-
-                <h3 class="sub-title">Aperçu &amp; Téléchargement du Tableau officiel signé (PDF)</h3>
-                <div class="synthese-download" style="margin-bottom: 1.5rem;">
-                    <a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener" class="btn btn-primary">
-                        <i class="fas fa-file-pdf"></i> Ouvrir / Télécharger le Tableau de synthèse officiel (PDF)
-                    </a>
+                <div class="table-wrap">
+                    <table class="matrix" data-matrix></table>
                 </div>
-                <div class="pdf-frame">
-                    <a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener" title="Ouvrir le tableau de synthèse officiel en PDF">
-                        <img src="docs/tableau-de-synthese-e5.png" alt="Tableau de synthèse officiel BTS SIO de Luis Ferreira, session 2026" class="pdf-preview" loading="lazy" width="1800" height="2546">
-                    </a>
+                <dl class="legend" data-legend></dl>
+            </section>
+
+            <section id="realisations" aria-labelledby="realisations-title">
+                <h2 id="realisations-title">Réalisations</h2>
+                <div class="entries" data-realisations></div>
+            </section>
+
+            <section id="alternance" aria-labelledby="alternance-title">
+                <h2 id="alternance-title">Alternance</h2>
+                <div class="entries" data-experiences></div>
+            </section>
+
+            <section id="competences" aria-labelledby="competences-title">
+                <h2 id="competences-title">Compétences techniques</h2>
+                <div class="skills" data-skills></div>
+            </section>
+
+            <section id="veille" aria-labelledby="veille-title">
+                <h2 id="veille-title">Veille technologique</h2>
+                <div data-veille></div>
+            </section>
+
+            <section id="bts" aria-labelledby="bts-title">
+                <h2 id="bts-title">Le BTS SIO et ses épreuves</h2>
+                <p class="prose" data-bts-intro></p>
+                <div class="table-wrap">
+                    <table class="exams" data-exams></table>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- ================================================================
-             6. SECTION STAGES / ALTERNANCE (Timeline)
-             ================================================================ -->
-        <section id="alternance" class="alternance">
-            <div class="container">
-                <h2 class="section-title">Expériences professionnelles &amp; Alternance</h2>
-                <p class="section-intro">Présentation de mon entreprise d'accueil BoucheCousue (en alternance avec Ingetis Paris), évolution de mes responsabilités sur les deux années du BTS SIO et compétences mobilisées.</p>
-
-                <div class="timeline" id="experiences-timeline">
-                    <!-- Timeline générée depuis PORTFOLIO_DATA.experiences -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             7. SECTION RÉALISATIONS PROFESSIONNELLES (Cœur de l'oral E5/E6)
-             ================================================================ -->
-        <section id="projects" class="projects">
-            <div class="container">
-                <h2 class="section-title">Réalisations professionnelles (E5 / E6)</h2>
-                <p class="section-intro">
-                    Sélectionnez une réalisation pour consulter sa fiche complète : contexte, besoin exprimé, objectifs, environnement technique, étapes, difficultés &amp; solutions, résultats, compétences validées et documentation PDF.
+            <section id="cv" aria-labelledby="cv-title">
+                <h2 id="cv-title">CV</h2>
+                <p class="prose no-print">
+                    <button type="button" class="text-button" data-print>Imprimer le CV ou l'enregistrer en PDF</button>
                 </p>
+                <article class="cv-sheet" data-cv></article>
+            </section>
 
-                <!-- Barre de filtres : par cadre (Entreprise / Formation) et par technologie -->
-                <div class="projects-filters-wrapper">
-                    <div class="filter-bar" role="tablist" aria-label="Filtrer par cadre de réalisation">
-                        <button type="button" class="filter-btn active" data-project-cat="all">Toutes les réalisations (7)</button>
-                        <button type="button" class="filter-btn" data-project-cat="alternance"><i class="fas fa-building"></i> En entreprise — BoucheCousue (3)</button>
-                        <button type="button" class="filter-btn" data-project-cat="formation"><i class="fas fa-graduation-cap"></i> En formation Ingetis / Personnel (4)</button>
-                    </div>
+            <section id="contact" aria-labelledby="contact-title">
+                <h2 id="contact-title">Contact</h2>
+                <ul class="contact-list" data-contact></ul>
+            </section>
 
-                    <div class="filter-bar secondary-filter-bar" role="tablist" aria-label="Filtrer par technologie">
-                        <button type="button" class="filter-chip active" data-project-tech="all">Toutes technos</button>
-                        <button type="button" class="filter-chip" data-project-tech="Wi-Fi">Wi-Fi / Meraki / UniFi</button>
-                        <button type="button" class="filter-chip" data-project-tech="100 Gb/s">Fibre 100 Gb/s &amp; Routage L3</button>
-                        <button type="button" class="filter-chip" data-project-tech="Debian">Linux Debian / rsync</button>
-                        <button type="button" class="filter-chip" data-project-tech="Proxmox">Proxmox VE</button>
-                        <button type="button" class="filter-chip" data-project-tech="4G/5G">Télécoms 4G/5G</button>
-                    </div>
-                </div>
-
-                <div class="projects-grid" id="realisations-grid">
-                    <!-- Cartes de réalisations avec bouton d'ouverture de modale détaillée -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             8. SECTION VEILLE TECHNOLOGIQUE (Wi-Fi 7 / IEEE 802.11be)
-             ================================================================ -->
-        <section id="veille" class="veille">
-            <div class="container">
-                <h2 class="section-title">Veille technologique</h2>
-                <p class="section-intro">Suivi de l'évolution des standards réseaux sans-fil dans le cadre de la compétence B1.6 « Organiser son développement professionnel ».</p>
-
-                <div class="veille-hero-card" id="veille-header-box">
-                    <!-- Sujet, problématique et 4 innovations clés du Wi-Fi 7 -->
-                </div>
-
-                <h3 class="sub-title">Méthodologie &amp; Outils de veille</h3>
-                <div class="veille-method-grid" id="veille-method-grid">
-                    <!-- Outils et sources (lafibre.info, Wi-Fi Alliance, ARCEP, LinkedIn, RSS) -->
-                </div>
-
-                <h3 class="sub-title">Articles &amp; Publications analysés (Chronologie)</h3>
-                <div class="veille-articles-grid" id="veille-articles-grid">
-                    <!-- Cartes datées avec résumé et impact SISR -->
-                </div>
-
-                <div class="veille-conclusion-card" id="veille-conclusion-box">
-                    <!-- Synthèse et conclusion -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             9. SECTION CURRICULUM VITAE (Aperçu & Téléchargement PDF)
-             ================================================================ -->
-        <section id="cv" class="cv-section">
-            <div class="container">
-                <h2 class="section-title">Curriculum Vitae</h2>
-                <p class="section-intro">Synthèse de mon parcours chez Ingetis Paris et BoucheCousue. Vous pouvez l'imprimer (ou l'enregistrer en PDF) et consulter le tableau de synthèse officiel E5.</p>
-
-                <div class="cv-actions-bar">
-                    <button type="button" class="btn btn-primary" onclick="window.print()">
-                        <i class="fas fa-print"></i> Imprimer / enregistrer le CV en PDF
-                    </button>
-                    <a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener" class="btn btn-outline">
-                        <i class="fas fa-table"></i> Tableau de synthèse E5 (PDF)
-                    </a>
-                </div>
-
-                <div id="cv-preview-card">
-                    <!-- Aperçu structuré du CV généré par js/main.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             10. SECTION CONTACT (Formulaire validé en JS + Liens directs)
-             ================================================================ -->
-        <section id="contact" class="contact">
-            <div class="container">
-                <h2 class="section-title">Contact</h2>
-                <p class="section-intro">Une question du jury ou d'un recruteur sur mon parcours ou mes réalisations ? Contactez-moi via ce formulaire ou directement par email et LinkedIn.</p>
-
-                <div class="contact-layout">
-                    <div class="contact-info">
-                        <h3>Coordonnées directes</h3>
-                        <p>Disponible à Paris et en Île-de-France pour échanger autour de l'administration systèmes, des réseaux d'entreprise et des télécoms.</p>
-
-                        <div class="contact-methods">
-                            <div class="contact-method">
-                                <i class="fas fa-envelope" aria-hidden="true"></i>
-                                <div>
-                                    <h4>Email</h4>
-                                    <a href="mailto:iluisferreira1516@gmail.com" class="contact-link">iluisferreira1516@gmail.com</a>
-                                </div>
-                            </div>
-                            <div class="contact-method">
-                                <i class="fab fa-linkedin" aria-hidden="true"></i>
-                                <div>
-                                    <h4>LinkedIn</h4>
-                                    <a href="https://www.linkedin.com/in/luis-ferreira-5aa571257/" target="_blank" rel="noopener" class="contact-link">Luis Ferreira</a>
-                                </div>
-                            </div>
-                            <div class="contact-method">
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                                <div>
-                                    <h4>GitHub</h4>
-                                    <a href="https://github.com/luisbaker" target="_blank" rel="noopener" class="contact-link">github.com/luisbaker</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form id="contact-form" class="contact-form" novalidate>
-                        <h3>Envoyer un message</h3>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="contact-name">Nom complet *</label>
-                                <input type="text" id="contact-name" name="name" placeholder="Votre nom et prénom" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="contact-email">Adresse email *</label>
-                                <input type="email" id="contact-email" name="email" placeholder="votre.email@exemple.fr" required>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-subject">Sujet *</label>
-                            <input type="text" id="contact-subject" name="subject" placeholder="Ex. : Épreuve BTS SIO / Opportunité Systèmes & Réseaux" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="contact-message">Message *</label>
-                            <textarea id="contact-message" name="message" rows="4" placeholder="Votre message..." required></textarea>
-                        </div>
-                        <div id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></div>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-paper-plane"></i> Envoyer le message
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- ====================================================================
-         11. PIED DE PAGE & MENTIONS LÉGALES
-         ==================================================================== -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div>
-                    <p>&copy; 2026 <strong>Luis Ferreira</strong> · Portfolio BTS SIO option SISR — École Ingetis Paris &amp; BoucheCousue</p>
-                    <p class="footer-sublinks">
-                        <a href="#synthese">Tableau de synthèse</a> ·
-                        <a href="#projects">Réalisations</a> ·
-                        <a href="#veille">Veille Wi-Fi 7</a> ·
-                        <a href="#" id="open-mentions-legales">Mentions légales &amp; RGPD</a>
-                    </p>
-                </div>
-                <div class="social-links">
-                    <a href="https://github.com/luisbaker/" target="_blank" rel="noopener" class="social-link" aria-label="Profil GitHub de Luis Ferreira"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/luis-ferreira-5aa571257/" target="_blank" rel="noopener" class="social-link" aria-label="Profil LinkedIn de Luis Ferreira"><i class="fab fa-linkedin"></i></a>
-                    <a href="mailto:iluisferreira1516@gmail.com" class="social-link" aria-label="Envoyer un email à Luis Ferreira"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Bouton Retour en haut -->
-    <button type="button" id="back-to-top" class="back-to-top" aria-label="Retour en haut de la page" title="Retour en haut">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- ====================================================================
-         MODALE DÉTAILLÉE D'UNE RÉALISATION PROFESSIONNELLE (E5 / E6)
-         ==================================================================== -->
-    <div id="realisation-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-        <div class="modal-dialog">
-            <button type="button" class="modal-close" data-close-modal aria-label="Fermer la fiche">
-                <i class="fas fa-times"></i>
-            </button>
-            <div id="realisation-modal-body" class="modal-body">
-                <!-- Contenu injecté dynamiquement au clic sur une réalisation -->
-            </div>
-        </div>
+            <footer class="page-footer">
+                <details>
+                    <summary>Mentions légales</summary>
+                    <dl data-legal></dl>
+                </details>
+            </footer>
+        </main>
     </div>
 
-    <!-- ====================================================================
-         MODALE DES MENTIONS LÉGALES
-         ==================================================================== -->
-    <div id="mentions-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="mentions-title" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-sm">
-            <button type="button" class="modal-close" data-close-modal aria-label="Fermer les mentions légales">
-                <i class="fas fa-times"></i>
-            </button>
-            <div id="mentions-modal-body" class="modal-body">
-                <!-- Contenu injecté depuis PORTFOLIO_DATA.mentionsLegales -->
-            </div>
+    <!-- Fiche détaillée d'une réalisation -->
+    <dialog class="fiche" data-fiche aria-labelledby="fiche-title">
+        <div class="fiche-inner">
+            <form method="dialog" class="fiche-close-form">
+                <button class="fiche-close" aria-label="Fermer la fiche">Fermer</button>
+            </form>
+            <div data-fiche-body></div>
         </div>
-    </div>
+    </dialog>
 
-    <!-- Scripts JS : données centralisées puis logique applicative -->
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
 </body>

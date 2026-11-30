@@ -1,953 +1,343 @@
 /**
- * ============================================================================
- * LOGIQUE INTERACTIVE DU PORTFOLIO BTS SIO (E5 / E6 / E7)
- * ============================================================================
- * Ce script exploite l'objet global PORTFOLIO_DATA (défini dans js/data.js)
- * pour rendre dynamiquement les sections, gérer les filtres, le mode clair/sombre,
- * les modales de réalisations et de mentions légales, la navigation et le contact.
+ * Rendu du portfolio à partir de js/data.js (objet PORTFOLIO_DATA).
+ * Pas de dépendance : chaque fonction remplit un emplacement [data-*] de index.html.
  */
+(function () {
+    "use strict";
 
-document.addEventListener("DOMContentLoaded", () => {
-    if (typeof PORTFOLIO_DATA === "undefined") {
-        console.error("Erreur : js/data.js n'est pas chargé.");
+    const D = typeof PORTFOLIO_DATA !== "undefined" ? PORTFOLIO_DATA : null;
+    if (!D) {
+        document.getElementById("contenu").insertAdjacentHTML("afterbegin",
+            '<p class="load-error">Le fichier js/data.js n\'a pas pu être chargé : le contenu du portfolio est indisponible.</p>');
         return;
     }
 
-    initTheme();
-    renderAllSections();
-    initNavigation();
-    initTypewriter();
-    initSkillFilters();
-    initProjectFilters();
-    initModalEvents();
-    initContactForm();
-    initScrollAnimations();
-    initBackToTop();
-});
-
-/* ============================================================================
- * 1. GESTION DU THÈME CLAIR / SOMBRE (localStorage)
- * ============================================================================ */
-function initTheme() {
-    const themeToggle = document.getElementById("theme-toggle");
-    const savedTheme = localStorage.getItem("portfolio_theme") || "dark";
-
-    applyTheme(savedTheme);
-
-    if (themeToggle) {
-        themeToggle.addEventListener("click", () => {
-            const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
-            const nextTheme = currentTheme === "dark" ? "light" : "dark";
-            applyTheme(nextTheme);
-            localStorage.setItem("portfolio_theme", nextTheme);
-        });
-    }
-}
-
-function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
-    const themeToggle = document.getElementById("theme-toggle");
-    if (!themeToggle) return;
-
-    const icon = themeToggle.querySelector("i");
-    if (theme === "light") {
-        if (icon) icon.className = "fas fa-moon";
-        themeToggle.setAttribute("aria-label", "Activer le mode sombre");
-        themeToggle.setAttribute("title", "Passer en mode sombre");
-    } else {
-        if (icon) icon.className = "fas fa-sun";
-        themeToggle.setAttribute("aria-label", "Activer le mode clair");
-        themeToggle.setAttribute("title", "Passer en mode clair");
-    }
-}
-
-/* ============================================================================
- * 2. RENDU DYNAMIQUE DES SECTIONS DEPUIS PORTFOLIO_DATA
- * ============================================================================ */
-function renderAllSections() {
-    renderHeroAndAbout();
-    renderBtsSio();
-    renderCompetences();
-    renderTableauSynthese();
-    renderExperiences();
-    renderRealisations("all", "all");
-    renderVeille();
-    renderCV();
-    renderMentionsLegales();
-}
-
-// Utilitaire pour retrouver le libellé complet d'une compétence à partir de son code (ex: B1.4)
-function getCompetenceInfo(code) {
-    const blocs = [PORTFOLIO_DATA.referentiel.bloc1, PORTFOLIO_DATA.referentiel.bloc2, PORTFOLIO_DATA.referentiel.bloc3];
-    for (const bloc of blocs) {
-        const found = bloc.competences.find(c => c.id === code);
-        if (found) {
-            return { ...found, blocCode: bloc.code };
-        }
-    }
-    return { id: code, nomCourt: code, intitule: code, blocCode: "" };
-}
-
-/* --- 2.1 Accueil & À propos --- */
-function renderHeroAndAbout() {
-    const { profil, aPropos } = PORTFOLIO_DATA;
-
-    // Terminal dynamique
-    const terminalBody = document.getElementById("terminal-lines");
-    if (terminalBody && profil.terminal) {
-        const linesHtml = profil.terminal.lignes.map(l => `
-            <div class="code-line"><span class="prompt">$</span> <span class="command">${l.commande}</span></div>
-            <div class="code-line"><span class="output">${l.sortie}</span></div>
-        `).join("");
-        terminalBody.innerHTML = linesHtml + `
-            <div class="code-line"><span class="prompt">$</span> <span class="command">./status --jury-bts-sio</span></div>
-            <div class="code-line"><span class="output typing" id="typewriter-text">Réseau opérationnel ✔</span></div>
-        `;
-    }
-
-    // Texte À propos
-    const aboutTextContainer = document.getElementById("about-presentation");
-    if (aboutTextContainer) {
-        aboutTextContainer.innerHTML = aPropos.presentation.map(p => `<p>${p}</p>`).join("") +
-            `<div class="objective-banner"><i class="fas fa-bullseye"></i><div><strong>Projet professionnel & poursuite d'études :</strong> ${aPropos.objectifs}</div></div>`;
-    }
-
-    // Cartes Infos clés
-    const infoGrid = document.getElementById("about-info-grid");
-    if (infoGrid) {
-        infoGrid.innerHTML = aPropos.cartesInfos.map(c => `
-            <div class="info-card">
-                <i class="${c.icone}" aria-hidden="true"></i>
-                <h4>${c.titre}</h4>
-                <p>${c.texte}</p>
-            </div>
-        `).join("");
-    }
-
-    // Qualités professionnelles
-    const qualitesGrid = document.getElementById("about-qualites-grid");
-    if (qualitesGrid) {
-        qualitesGrid.innerHTML = aPropos.qualites.map(q => `
-            <div class="quality-card">
-                <div class="quality-icon"><i class="${q.icone}" aria-hidden="true"></i></div>
-                <div>
-                    <h4>${q.titre}</h4>
-                    <p>${q.description}</p>
-                </div>
-            </div>
-        `).join("");
-    }
-}
-
-/* --- 2.2 Section BTS SIO (Options & Épreuves E5, E6, E7) --- */
-function renderBtsSio() {
-    const { btsSio } = PORTFOLIO_DATA;
-
-    const introEl = document.getElementById("bts-intro");
-    if (introEl) introEl.textContent = btsSio.introduction;
-
-    const optionsGrid = document.getElementById("bts-options-grid");
-    if (optionsGrid) {
-        optionsGrid.innerHTML = btsSio.options.map(opt => `
-            <article class="bts-option-card ${opt.estMonOption ? "active-option" : ""}">
-                <div class="option-card-header">
-                    <div class="option-icon"><i class="${opt.icone}" aria-hidden="true"></i></div>
-                    <div>
-                        <span class="option-code">Option ${opt.code}</span>
-                        <h3>${opt.nom}</h3>
-                    </div>
-                    ${opt.estMonOption ? `<span class="my-option-badge"><i class="fas fa-check-circle"></i> Mon option</span>` : ""}
-                </div>
-                <p class="option-desc">${opt.description}</p>
-                <div class="option-jobs">
-                    <h4>Débouchés principaux :</h4>
-                    <ul>
-                        ${opt.debouches.map(d => `<li>${d}</li>`).join("")}
-                    </ul>
-                </div>
-            </article>
-        `).join("");
-    }
-
-    const epreuvesGrid = document.getElementById("bts-epreuves-grid");
-    if (epreuvesGrid) {
-        epreuvesGrid.innerHTML = btsSio.epreuves.map(ep => `
-            <div class="epreuve-card">
-                <div class="epreuve-top">
-                    <span class="epreuve-badge">${ep.code}</span>
-                    <span class="epreuve-coeff">${ep.coefficient}</span>
-                </div>
-                <h4>${ep.intitule}</h4>
-                <p class="epreuve-bloc"><i class="fas fa-layer-group"></i> ${ep.blocLie} · ${ep.modalite}</p>
-                <p class="epreuve-desc">${ep.description}</p>
-            </div>
-        `).join("");
-    }
-}
-
-/* --- 2.3 Section Compétences (3 Blocs + Jauges techniques filtrables) --- */
-function renderCompetences() {
-    const { referentiel } = PORTFOLIO_DATA;
-    const blocsContainer = document.getElementById("referentiel-blocs-grid");
-
-    if (blocsContainer) {
-        const blocs = [referentiel.bloc1, referentiel.bloc2, referentiel.bloc3];
-        blocsContainer.innerHTML = blocs.map(bloc => `
-            <article class="bloc-card">
-                <div class="bloc-header">
-                    <span class="bloc-number">${bloc.code}</span>
-                    <h3>${bloc.titre}</h3>
-                    <p class="bloc-subtitle">${bloc.sousTitre}</p>
-                </div>
-                <ul class="bloc-competences-list">
-                    ${bloc.competences.map(comp => `
-                        <li>
-                            <div class="comp-title">
-                                <span class="comp-id">${comp.id}</span>
-                                <strong>${comp.intitule}</strong>
-                            </div>
-                            <ul class="comp-sublist">
-                                ${comp.details.map(d => `<li>${d}</li>`).join("")}
-                            </ul>
-                        </li>
-                    `).join("")}
-                </ul>
-            </article>
-        `).join("");
-    }
-
-    renderTechSkills("all");
-}
-
-function renderTechSkills(categorie) {
-    const grid = document.getElementById("tech-skills-grid");
-    if (!grid) return;
-
-    const skills = categorie === "all"
-        ? PORTFOLIO_DATA.competencesTechniques
-        : PORTFOLIO_DATA.competencesTechniques.filter(s => s.categorie === categorie);
-
-    grid.innerHTML = skills.map(s => `
-        <div class="skill-gauge-card">
-            <div class="skill-gauge-top">
-                <div class="skill-title-group">
-                    <i class="${s.icone}" aria-hidden="true"></i>
-                    <div>
-                        <h4>${s.nom}</h4>
-                        <small>${s.detail}</small>
-                    </div>
-                </div>
-                <span class="skill-percent">${s.niveau}%</span>
-            </div>
-            <div class="skill-bar-bg" role="progressbar" aria-valuenow="${s.niveau}" aria-valuemin="0" aria-valuemax="100" aria-label="${s.nom}">
-                <div class="skill-bar-fill" style="width: ${s.niveau}%"></div>
-            </div>
-        </div>
-    `).join("");
-}
-
-function initSkillFilters() {
-    const buttons = document.querySelectorAll("[data-skill-filter]");
-    buttons.forEach(btn => {
-        btn.addEventListener("click", () => {
-            buttons.forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            renderTechSkills(btn.getAttribute("data-skill-filter"));
-        });
-    });
-}
-
-/* --- 2.4 Tableau de synthèse interactif --- */
-function renderTableauSynthese() {
-    const tbody = document.getElementById("synthese-tbody");
-    if (!tbody) return;
-
-    const b1Ids = ["B1.1", "B1.2", "B1.3", "B1.4", "B1.5", "B1.6"];
-
-    tbody.innerHTML = PORTFOLIO_DATA.tableauSynthese.map(row => {
-        const cells = b1Ids.map(id => {
-            const checked = row.competences.includes(id);
-            return `<td class="${checked ? "check" : ""}" aria-label="${checked ? "Compétence mobilisée" : "Non mobilisée"}">${checked ? "✔" : ""}</td>`;
-        }).join("");
-
-        return `
-            <tr class="synthese-row-clickable" tabindex="0" role="button" data-open-realisation="${row.realisationId}" aria-label="Ouvrir la fiche de la réalisation ${row.titre}">
-                <td>
-                    <div class="synthese-real-title">
-                        <strong>${row.titre}</strong>
-                        <span class="synthese-open-hint"><i class="fas fa-up-right-from-square"></i> Voir la fiche</span>
-                    </div>
-                </td>
-                <td><span class="synthese-place-badge">${row.lieu}</span></td>
-                <td><small>${row.periode}</small></td>
-                ${cells}
-            </tr>
-        `;
-    }).join("");
-
-    // Clic ou touche Entrée sur une ligne du tableau de synthèse
-    tbody.querySelectorAll("[data-open-realisation]").forEach(rowEl => {
-        const trigger = () => {
-            const targetId = rowEl.getAttribute("data-open-realisation");
-            if (targetId === "section-veille") {
-                const veilleSection = document.getElementById("veille");
-                if (veilleSection) veilleSection.scrollIntoView({ behavior: "smooth" });
-            } else {
-                openRealisationModal(targetId);
-            }
-        };
-        rowEl.addEventListener("click", trigger);
-        rowEl.addEventListener("keydown", e => {
-            if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                trigger();
-            }
-        });
-    });
-}
-
-/* --- 2.5 Stages & Alternance (Timeline) --- */
-function renderExperiences() {
-    const timeline = document.getElementById("experiences-timeline");
-    if (!timeline) return;
-
-    timeline.innerHTML = PORTFOLIO_DATA.experiences.map(exp => `
-        <article class="timeline-item">
-            <div class="timeline-marker" aria-hidden="true">
-                <i class="fas fa-briefcase"></i>
-            </div>
-            <div class="timeline-card">
-                <div class="timeline-header">
-                    <div>
-                        <span class="timeline-period"><i class="far fa-calendar-alt"></i> ${exp.periode} · ${exp.type}</span>
-                        <h3>${exp.poste} — <a href="${exp.siteWeb}" target="_blank" rel="noopener">${exp.entreprise} <i class="fas fa-external-link-alt"></i></a></h3>
-                        <p class="timeline-location"><i class="fas fa-map-marker-alt"></i> ${exp.lieu} · <em>${exp.slogan}</em></p>
-                    </div>
-                </div>
-                <p class="timeline-company-desc">${exp.presentationEntreprise}</p>
-                <p class="timeline-context"><strong>Contexte :</strong> ${exp.contexte}</p>
-                <div class="timeline-missions">
-                    <h4>Missions réalisées :</h4>
-                    <ul>
-                        ${exp.missions.map(m => `<li>${m}</li>`).join("")}
-                    </ul>
-                </div>
-                <div class="timeline-footer">
-                    <div class="project-tech">
-                        ${exp.technologies.map(t => `<span class="tech-tag">${t}</span>`).join("")}
-                    </div>
-                    <div class="timeline-comp-badges">
-                        ${exp.competencesMobilisees.map(c => {
-                            const info = getCompetenceInfo(c);
-                            return `<span class="bloc-tag" title="${info.intitule}">${info.id} · ${info.nomCourt}</span>`;
-                        }).join("")}
-                    </div>
-                </div>
-            </div>
-        </article>
-    `).join("");
-}
-
-/* --- 2.6 Réalisations professionnelles (Grille filtrable + Modales E5/E6) --- */
-function renderRealisations(filterCat = "all", filterTech = "all") {
-    const grid = document.getElementById("realisations-grid");
-    if (!grid) return;
-
-    const filtered = PORTFOLIO_DATA.realisations.filter(r => {
-        const matchCat = filterCat === "all" || r.categorie === filterCat;
-        const matchTech = filterTech === "all" || r.technologies.some(t => t.toLowerCase().includes(filterTech.toLowerCase()));
-        return matchCat && matchTech;
-    });
-
-    if (filtered.length === 0) {
-        grid.innerHTML = `<p class="empty-filter-msg">Aucune réalisation ne correspond à ce filtre.</p>`;
-        return;
-    }
-
-    grid.innerHTML = filtered.map(r => `
-        <article class="project-card" data-realisation-card="${r.id}">
-            <div class="project-header">
-                <div class="project-icon">
-                    <i class="${r.icone}" aria-hidden="true"></i>
-                </div>
-                <div class="project-meta-badges">
-                    <span class="realisation-client">${r.categorieLabel}</span>
-                    ${r.dansTableauSynthese ? `<span class="e5-badge" title="Présent dans le tableau de synthèse officiel"><i class="fas fa-table"></i> Tableau de synthèse E5</span>` : ""}
-                </div>
-            </div>
-            <div class="project-content">
-                <span class="project-period"><i class="far fa-calendar"></i> ${r.periode} · ${r.lieu}</span>
-                <h3>${r.titre}</h3>
-                <p>${r.resume}</p>
-                <ul class="realisation-skills">
-                    ${r.competencesValidees.map(code => {
-                        const info = getCompetenceInfo(code);
-                        return `<li><strong>${info.id}</strong> : ${info.intitule}</li>`;
-                    }).join("")}
-                </ul>
-                <div class="project-tech">
-                    ${r.technologies.map(t => `<span class="tech-tag">${t}</span>`).join("")}
-                    ${r.blocs.map(b => `<span class="bloc-tag">${b}</span>`).join("")}
-                </div>
-                <div class="project-actions">
-                    <button type="button" class="btn btn-primary btn-sm" data-open-modal="${r.id}">
-                        <i class="fas fa-folder-open"></i> Ouvrir la fiche détaillée
-                    </button>
-                    ${r.liens.siteExterne ? `
-                        <a href="${r.liens.siteExterne}" target="_blank" rel="noopener" class="project-link-url" title="Ouvrir le lien externe">
-                            <i class="fas fa-up-right-from-square"></i> Voir en ligne
-                        </a>
-                    ` : ""}
-                    ${r.liens.github ? `
-                        <a href="${r.liens.github}" target="_blank" rel="noopener" class="project-link-url" title="Voir le code sur GitHub">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    ` : ""}
-                </div>
-            </div>
-        </article>
-    `).join("");
-
-    grid.querySelectorAll("[data-open-modal]").forEach(btn => {
-        btn.addEventListener("click", () => {
-            openRealisationModal(btn.getAttribute("data-open-modal"));
-        });
-    });
-}
-
-function initProjectFilters() {
-    let currentCat = "all";
-    let currentTech = "all";
-
-    const catButtons = document.querySelectorAll("[data-project-cat]");
-    const techButtons = document.querySelectorAll("[data-project-tech]");
-
-    catButtons.forEach(btn => {
-        btn.addEventListener("click", () => {
-            catButtons.forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            currentCat = btn.getAttribute("data-project-cat");
-            renderRealisations(currentCat, currentTech);
-        });
-    });
-
-    techButtons.forEach(btn => {
-        btn.addEventListener("click", () => {
-            techButtons.forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            currentTech = btn.getAttribute("data-project-tech");
-            renderRealisations(currentCat, currentTech);
-        });
-    });
-}
-
-/* --- 2.7 Modale Fiche Réalisation E5/E6 --- */
-function openRealisationModal(realisationId) {
-    const r = PORTFOLIO_DATA.realisations.find(item => item.id === realisationId);
-    if (!r) return;
-
-    const modal = document.getElementById("realisation-modal");
-    const modalBody = document.getElementById("realisation-modal-body");
-    if (!modal || !modalBody) return;
-
-    modalBody.innerHTML = `
-        <div class="modal-fiche-header">
-            <div class="modal-fiche-badges">
-                <span class="realisation-client">${r.categorieLabel}</span>
-                <span class="project-period"><i class="far fa-calendar-alt"></i> ${r.periode} · ${r.lieu}</span>
-                ${r.blocs.map(b => `<span class="bloc-tag">${b}</span>`).join("")}
-            </div>
-            <h2 id="modal-title">${r.titre}</h2>
-            <p class="modal-subtitle">${r.sousTitre}</p>
-        </div>
-
-        <div class="modal-grid-2">
-            <div class="modal-section-box">
-                <h3><i class="fas fa-building-circle-check"></i> 1. Contexte</h3>
-                <p>${r.contexte}</p>
-            </div>
-            <div class="modal-section-box">
-                <h3><i class="fas fa-crosshairs"></i> 2. Besoin exprimé</h3>
-                <p>${r.besoin}</p>
-            </div>
-        </div>
-
-        <div class="modal-grid-2">
-            <div class="modal-section-box">
-                <h3><i class="fas fa-list-check"></i> 3. Objectifs</h3>
-                <ul class="modal-list">
-                    ${r.objectifs.map(o => `<li>${o}</li>`).join("")}
-                </ul>
-            </div>
-            <div class="modal-section-box">
-                <h3><i class="fas fa-microchip"></i> 4. Environnement technique</h3>
-                <ul class="modal-list">
-                    ${r.environnementTechnique.map(env => `<li>${env}</li>`).join("")}
-                </ul>
-                <div class="project-tech" style="margin-top: 1rem;">
-                    ${r.technologies.map(t => `<span class="tech-tag">${t}</span>`).join("")}
-                </div>
-            </div>
-        </div>
-
-        <div class="modal-section-box">
-            <h3><i class="fas fa-gears"></i> 5. Étapes de réalisation</h3>
-            <ul class="modal-steps-list">
-                ${r.etapes.map(et => `<li>${et}</li>`).join("")}
-            </ul>
-        </div>
-
-        <div class="modal-section-box">
-            <h3><i class="fas fa-triangle-exclamation"></i> 6. Difficultés rencontrées & Solutions apportées</h3>
-            <div class="difficulties-grid">
-                ${r.difficultesSolutions.map(ds => `
-                    <div class="difficulty-item">
-                        <p class="diff-problem"><strong><i class="fas fa-circle-exclamation"></i> Difficulté :</strong> ${ds.difficulte}</p>
-                        <p class="diff-solution"><strong><i class="fas fa-circle-check"></i> Solution :</strong> ${ds.solution}</p>
-                    </div>
-                `).join("")}
-            </div>
-        </div>
-
-        <div class="modal-grid-2">
-            <div class="modal-section-box">
-                <h3><i class="fas fa-flag-checkered"></i> 7. Résultats obtenus & Bilan</h3>
-                <p>${r.resultats}</p>
-                ${r.captures && r.captures.length ? `
-                    <h4 class="preuves-title"><i class="fas fa-paperclip" aria-hidden="true"></i> Preuves &amp; livrables</h4>
-                    <div class="captures-preview">
-                        ${r.captures.map(c => c.image ? `
-                            <figure class="capture-figure">
-                                <a href="${c.image}" target="_blank" rel="noopener">
-                                    <img src="${c.image}" alt="${c.titre}" loading="lazy">
-                                </a>
-                                <figcaption><strong>${c.titre}</strong><small>${c.legende}</small></figcaption>
-                            </figure>
-                        ` : `
-                            <div class="capture-card">
-                                <i class="fas fa-diagram-project" aria-hidden="true"></i>
-                                <div>
-                                    <strong>${c.titre}</strong>
-                                    <small>${c.legende}</small>
-                                    <em class="capture-oral">Présenté au jury lors de l'oral</em>
-                                </div>
-                            </div>
-                        `).join("")}
-                    </div>
-                ` : ""}
-            </div>
-            <div class="modal-section-box">
-                <h3><i class="fas fa-graduation-cap"></i> 8. Compétences du référentiel BTS SIO validées</h3>
-                <ul class="modal-competences-list">
-                    ${r.competencesValidees.map(code => {
-                        const info = getCompetenceInfo(code);
-                        return `
-                            <li>
-                                <span class="comp-id">${info.id}</span>
-                                <div>
-                                    <strong>${info.intitule}</strong>
-                                    <small>${info.blocCode}</small>
-                                </div>
-                            </li>
-                        `;
-                    }).join("")}
-                </ul>
-            </div>
-        </div>
-
-        <div class="modal-footer-actions">
-            ${r.liens.docPdf ? `
-                <a href="${r.liens.docPdf}" target="_blank" rel="noopener" class="btn btn-primary">
-                    <i class="fas fa-file-pdf"></i> Consulter le dossier technique (PDF)
-                </a>
-            ` : ""}
-            ${!r.liens.docPdf && r.liens.docOral ? `
-                <p class="doc-oral-note">
-                    <i class="fas fa-user-tie" aria-hidden="true"></i>
-                    Dossier technique détaillé (schémas, configurations, recette) présenté au jury lors de l'oral : infrastructure client confidentielle.
-                </p>
-            ` : ""}
-            ${r.liens.siteExterne ? `
-                <a href="${r.liens.siteExterne}" target="_blank" rel="noopener" class="btn btn-secondary">
-                    <i class="fas fa-globe"></i> Ouvrir le site (${r.liens.siteExterne.replace("https://", "")})
-                </a>
-            ` : ""}
-            ${r.liens.siteSecondaire ? `
-                <a href="${r.liens.siteSecondaire}" target="_blank" rel="noopener" class="btn btn-secondary">
-                    <i class="fas fa-globe"></i> Ouvrir ${r.liens.siteSecondaire.replace("https://", "")}
-                </a>
-            ` : ""}
-            ${r.liens.github ? `
-                <a href="${r.liens.github}" target="_blank" rel="noopener" class="btn btn-secondary">
-                    <i class="fab fa-github"></i> Voir le dépôt GitHub
-                </a>
-            ` : ""}
-        </div>
-    `;
-
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-}
-
-function initModalEvents() {
-    document.querySelectorAll("[data-close-modal]").forEach(btn => {
-        btn.addEventListener("click", closeAllModals);
-    });
-
-    document.querySelectorAll(".modal-overlay").forEach(overlay => {
-        overlay.addEventListener("click", e => {
-            if (e.target === overlay) closeAllModals();
-        });
-    });
-
-    const legalBtn = document.getElementById("open-mentions-legales");
-    if (legalBtn) {
-        legalBtn.addEventListener("click", e => {
-            e.preventDefault();
-            const modal = document.getElementById("mentions-modal");
-            if (modal) {
-                modal.classList.add("open");
-                modal.setAttribute("aria-hidden", "false");
-                document.body.style.overflow = "hidden";
-            }
-        });
-    }
-
-    document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeAllModals();
-    });
-}
-
-function closeAllModals() {
-    document.querySelectorAll(".modal-overlay.open").forEach(m => {
-        m.classList.remove("open");
-        m.setAttribute("aria-hidden", "true");
-    });
-    document.body.style.overflow = "";
-}
-
-/* --- 2.8 Veille Technologique --- */
-function renderVeille() {
-    const { veille } = PORTFOLIO_DATA;
-
-    const headerBox = document.getElementById("veille-header-box");
-    if (headerBox) {
-        headerBox.innerHTML = `
-            <div class="veille-topic-badge"><i class="fas fa-wifi"></i> Sujet de veille technologique (Bloc 1 — Compétence B1.6)</div>
-            <h3>${veille.sujet}</h3>
-            <p class="veille-problematique"><strong>Problématique :</strong> « ${veille.problematique} »</p>
-            <p class="veille-justif">${veille.justification}</p>
-            <div class="veille-keypoints-grid">
-                ${veille.pointsCles.map(pt => `
-                    <div class="veille-keypoint">
-                        <i class="${pt.icone}" aria-hidden="true"></i>
-                        <div>
-                            <h4>${pt.titre}</h4>
-                            <p>${pt.texte}</p>
-                        </div>
-                    </div>
-                `).join("")}
-            </div>
-        `;
-    }
-
-    const methodGrid = document.getElementById("veille-method-grid");
-    if (methodGrid) {
-        methodGrid.innerHTML = veille.methodologie.map(m => `
-            <div class="veille-method-card">
-                <div class="method-top">
-                    <i class="${m.icone}" aria-hidden="true"></i>
-                    <div>
-                        <h4>${m.outil}</h4>
-                        <span>${m.type}</span>
-                    </div>
-                </div>
-                <p>${m.description}</p>
-                ${m.lien ? `<a href="${m.lien}" target="_blank" rel="noopener" class="contact-link"><i class="fas fa-external-link-alt"></i> Consulter la source</a>` : ""}
-            </div>
-        `).join("");
-    }
-
-    const articlesGrid = document.getElementById("veille-articles-grid");
-    if (articlesGrid) {
-        articlesGrid.innerHTML = veille.articles.map(art => `
-            <article class="veille-article-card">
-                <div class="article-meta">
-                    <span class="article-date"><i class="far fa-calendar-alt"></i> ${art.date}</span>
-                    <span class="tech-tag">${art.categorie}</span>
-                </div>
-                <h4>${art.titre}</h4>
-                <p class="article-source">Source : <strong>${art.source}</strong></p>
-                <p class="article-resume">${art.resume}</p>
-                <div class="article-impact">
-                    <strong><i class="fas fa-network-wired"></i> Intérêt SISR / Entreprise :</strong> ${art.impactSISR}
-                </div>
-                <a href="${art.url}" target="_blank" rel="noopener" class="project-link-url">
-                    <i class="fas fa-arrow-up-right-from-square"></i> Consulter la publication officielle
-                </a>
-            </article>
-        `).join("");
-    }
-
-    const conclusionBox = document.getElementById("veille-conclusion-box");
-    if (conclusionBox) {
-        conclusionBox.innerHTML = `
-            <h4><i class="fas fa-lightbulb"></i> Synthèse & Conclusion pour mon métier</h4>
-            <p>${veille.conclusion}</p>
-        `;
-    }
-}
-
-/* --- 2.9 Section CV --- */
-function renderCV() {
-    const container = document.getElementById("cv-preview-card");
-    if (!container) return;
-    const { cv, profil } = PORTFOLIO_DATA;
-
-    container.innerHTML = `
-        <div class="cv-sheet">
-            <div class="cv-sheet-header">
-                <div>
-                    <h3>${profil.nomComplet}</h3>
-                    <p class="cv-role">${cv.titrePoste}</p>
-                    <p class="cv-summary">${cv.accroche}</p>
-                </div>
-                <div class="cv-contact-mini">
-                    <span><i class="fas fa-location-dot"></i> ${profil.localisation}</span>
-                    <span><i class="fas fa-envelope"></i> ${profil.email}</span>
-                    <span><i class="fab fa-github"></i> ${profil.githubLabel}</span>
-                </div>
-            </div>
-            <div class="cv-sheet-grid">
-                <div class="cv-col">
-                    <h4><i class="fas fa-briefcase"></i> Expérience en alternance</h4>
-                    ${cv.experiencesResume.map(e => `
-                        <div class="cv-item">
-                            <span class="cv-date">${e.periode}</span>
-                            <strong>${e.poste} — ${e.entreprise}</strong>
-                            <ul>
-                                ${e.points.map(pt => `<li>${pt}</li>`).join("")}
-                            </ul>
-                        </div>
-                    `).join("")}
-                </div>
-                <div class="cv-col">
-                    <h4><i class="fas fa-graduation-cap"></i> Formation</h4>
-                    ${cv.formation.map(f => `
-                        <div class="cv-item">
-                            <span class="cv-date">${f.periode}</span>
-                            <strong>${f.diplome}</strong>
-                            <p>${f.etablissement}</p>
-                            <small>${f.details}</small>
-                        </div>
-                    `).join("")}
-                    <h4 style="margin-top: 1.25rem;"><i class="fas fa-server"></i> Projets techniques</h4>
-                    <ul class="cv-projects-list">
-                        ${cv.projetsPhares.map(p => `<li>${p}</li>`).join("")}
-                    </ul>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-/* --- 2.11 Mentions Légales --- */
-function renderMentionsLegales() {
-    const body = document.getElementById("mentions-modal-body");
-    if (!body) return;
-    const m = PORTFOLIO_DATA.mentionsLegales;
-
-    body.innerHTML = `
-        <h2 id="mentions-title">Mentions légales & Confidentialité</h2>
-        <div class="modal-section-box" style="margin-top: 1rem;">
-            <h3>1. Éditeur du site</h3>
-            <p><strong>${m.editeur}</strong><br>Contact : <a href="mailto:${m.contact}" class="contact-link">${m.contact}</a></p>
-        </div>
-        <div class="modal-section-box">
-            <h3>2. Hébergement</h3>
-            <p>${m.hebergeur}</p>
-        </div>
-        <div class="modal-section-box">
-            <h3>3. Finalité pédagogique (Épreuves BTS SIO)</h3>
-            <p>${m.objet}</p>
-        </div>
-        <div class="modal-section-box">
-            <h3>4. Protection des données personnelles (RGPD)</h3>
-            <p>${m.donneesPersonnelles}</p>
-        </div>
-        <div class="modal-section-box">
-            <h3>5. Propriété intellectuelle</h3>
-            <p>${m.proprieteIntellectuelle}</p>
-        </div>
-    `;
-}
-
-/* ============================================================================
- * 3. NAVIGATION, SCROLL ACTIF, EFFET MACHINE À ÉCRIRE, FORMULAIRE & BOUTON TOP
- * ============================================================================ */
-function initNavigation() {
-    const hamburger = document.getElementById("hamburger-btn");
-    const navMenu = document.getElementById("nav-menu");
-
-    if (hamburger && navMenu) {
-        hamburger.addEventListener("click", () => {
-            const expanded = hamburger.getAttribute("aria-expanded") === "true";
-            hamburger.setAttribute("aria-expanded", String(!expanded));
-            hamburger.classList.toggle("active");
-            navMenu.classList.toggle("active");
-        });
-    }
-
-    document.querySelectorAll(".nav-link").forEach(link => {
-        link.addEventListener("click", () => {
-            if (hamburger && navMenu) {
-                hamburger.classList.remove("active");
-                hamburger.setAttribute("aria-expanded", "false");
-                navMenu.classList.remove("active");
-            }
-        });
-    });
-
-    // Surlignage de la section active au défilement
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll(".nav-link");
-
-    window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach(section => {
-            if (window.scrollY >= section.offsetTop - 180) {
-                current = section.getAttribute("id");
-            }
-        });
-        navLinks.forEach(link => {
-            link.classList.remove("active");
-            if (link.getAttribute("href") === `#${current}`) {
-                link.classList.add("active");
-            }
-        });
-    }, { passive: true });
-}
-
-function initTypewriter() {
-    const el = document.getElementById("typewriter-text");
-    const phrases = PORTFOLIO_DATA.profil.terminal?.commandesMachineAEcrire || [
-        "Réseau opérationnel ✔",
-        "Déploiement LAN / Wi-Fi & Fibre 100 Gb/s ✔",
-        "Portfolio BTS SIO option SISR ✔"
+    // Code couleur des fibres optiques (TIA-598) : fibre 1 à 12.
+    const FIBRES = [
+        { nom: "bleu", hex: "#1f5fbf" },
+        { nom: "orange", hex: "#e8792b" },
+        { nom: "vert", hex: "#2e8b47" },
+        { nom: "marron", hex: "#8a5a2b" },
+        { nom: "ardoise", hex: "#6c7a86" },
+        { nom: "blanc", hex: "#ffffff" },
+        { nom: "rouge", hex: "#c8382f" },
+        { nom: "noir", hex: "#1a1a1a" },
+        { nom: "jaune", hex: "#e3b505" },
+        { nom: "violet", hex: "#7a4fb5" },
+        { nom: "rose", hex: "#e58fb1" },
+        { nom: "aqua", hex: "#33b5b5" }
     ];
-    if (!el) return;
 
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
+    const CATEGORIES = {
+        reseau: "Réseau et télécoms",
+        wifi: "Wi-Fi et radio",
+        systeme: "Systèmes et virtualisation",
+        securite: "Sécurité",
+        code: "Scripts et développement"
+    };
 
-    function tick() {
-        const currentPhrase = phrases[phraseIndex];
-        if (isDeleting) {
-            charIndex--;
-            el.textContent = currentPhrase.substring(0, charIndex);
-        } else {
-            charIndex++;
-            el.textContent = currentPhrase.substring(0, charIndex);
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const fibre = i => FIBRES[i % FIBRES.length];
+    const list = (items, tag = "ul") => `<${tag}>${items.map(x => `<li>${x}</li>`).join("")}</${tag}>`;
+
+    function competence(code) {
+        const ref = D.referentiel;
+        for (const bloc of [ref.bloc1, ref.bloc2, ref.bloc3]) {
+            const c = bloc.competences.find(x => x.id === code);
+            if (c) return { id: c.id, intitule: c.intitule, bloc: bloc.code };
         }
-
-        let delay = isDeleting ? 30 : 65;
-
-        if (!isDeleting && charIndex === currentPhrase.length) {
-            delay = 2400;
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
-            delay = 400;
-        }
-        setTimeout(tick, delay);
+        return { id: code, intitule: code, bloc: "" };
     }
 
-    setTimeout(tick, 1000);
-}
+    function codes(ids) {
+        return `<ul class="codes">${ids.map(id => {
+            const c = competence(id);
+            return `<li><abbr title="${c.intitule}">${c.id}</abbr></li>`;
+        }).join("")}</ul>`;
+    }
 
-function initContactForm() {
-    const form = document.getElementById("contact-form");
-    const feedback = document.getElementById("contact-feedback");
-    if (!form) return;
+    function swatch(i) {
+        const f = fibre(i);
+        return `<span class="swatch${f.nom === "blanc" ? " swatch-white" : ""}" style="--fibre:${f.hex}" aria-hidden="true"></span>`;
+    }
 
-    form.addEventListener("submit", async e => {
-        e.preventDefault();
-        const nom = form.querySelector("#contact-name").value.trim();
-        const email = form.querySelector("#contact-email").value.trim();
-        const sujet = form.querySelector("#contact-subject").value.trim();
-        const message = form.querySelector("#contact-message").value.trim();
+    /* ---------- Panneau de brassage ---------- */
+    function renderPorts() {
+        $("[data-ports]").innerHTML = D.realisations.map((r, i) => {
+            const f = fibre(i);
+            return `
+            <li class="port${f.nom === "blanc" ? " port-white" : ""}" style="--fibre:${f.hex}">
+                <button type="button" data-open="${r.id}">
+                    <span class="port-jack" aria-hidden="true"><span class="port-cap"></span></span>
+                    <span class="port-num">${String(i + 1).padStart(2, "0")}</span>
+                    <span class="port-label">${r.nomCourt || r.titre}</span>
+                    <span class="visually-hidden">, fibre ${f.nom}, ${r.periode}</span>
+                </button>
+            </li>`;
+        }).join("");
+    }
 
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!nom || !emailRegex.test(email) || !sujet || message.length < 10) {
-            if (feedback) {
-                feedback.className = "form-feedback error";
-                feedback.textContent = "Veuillez remplir tous les champs correctement (message d'au moins 10 caractères).";
-            }
-            return;
-        }
+    /* ---------- Présentation ---------- */
+    function renderPresentation() {
+        $("[data-presentation]").innerHTML = D.aPropos.presentation.map(p => `<p>${p}</p>`).join("");
+        $("[data-objectifs]").innerHTML = D.aPropos.objectifs;
+    }
 
-        const endpoint = PORTFOLIO_DATA.profil.formspreeEndpoint;
-        if (endpoint) {
-            try {
-                const res = await fetch(endpoint, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-                    body: JSON.stringify({ nom, email, sujet, message })
-                });
-                if (res.ok) {
-                    feedback.className = "form-feedback success";
-                    feedback.textContent = "Merci ! Votre message a bien été envoyé.";
-                    form.reset();
-                    return;
-                }
-            } catch (err) {
-                console.warn("Formspree non disponible, bascule sur mailto:", err);
-            }
-        }
+    /* ---------- Tableau de synthèse ---------- */
+    function renderMatrix() {
+        const cols = D.referentiel.bloc1.competences;
+        const head = `<thead><tr><th scope="col">Réalisation</th><th scope="col">Période</th>${cols.map(c =>
+            `<th scope="col" class="col-code"><abbr title="${c.intitule}">${c.id}</abbr></th>`).join("")}</tr></thead>`;
+        const body = D.tableauSynthese.map(row => {
+            const idx = D.realisations.findIndex(r => r.id === row.realisationId);
+            const title = idx >= 0
+                ? `<button type="button" class="link-button" data-open="${row.realisationId}">${swatch(idx)}${row.titre}</button>`
+                : `<a href="#veille">${row.titre}</a>`;
+            return `<tr>
+                <th scope="row">${title}<span class="row-meta">${row.categorie}, ${row.lieu}</span></th>
+                <td class="nowrap">${row.periode}</td>
+                ${cols.map(c => row.competences.includes(c.id)
+                    ? `<td class="mark"><span aria-hidden="true">●</span><span class="visually-hidden">${c.id} mobilisée</span></td>`
+                    : `<td class="mark"></td>`).join("")}
+            </tr>`;
+        }).join("");
+        $("[data-matrix]").innerHTML = `<caption class="visually-hidden">Réalisations et compétences du bloc 1</caption>${head}<tbody>${body}</tbody>`;
+        $("[data-legend]").innerHTML = cols.map(c => `<div><dt>${c.id}</dt><dd>${c.intitule}</dd></div>`).join("");
+    }
 
-        // Envoi direct via le client mail (mailto:) sans dépendance externe
-        const dest = PORTFOLIO_DATA.profil.email;
-        const mailtoUrl = `mailto:${dest}?subject=${encodeURIComponent(`[Portfolio BTS SIO] ${sujet}`)}&body=${encodeURIComponent(`De : ${nom} (${email})\n\n${message}`)}`;
-        window.location.href = mailtoUrl;
+    /* ---------- Réalisations ---------- */
+    function renderRealisations() {
+        $("[data-realisations]").innerHTML = D.realisations.map((r, i) => `
+            <article class="entry" style="--fibre:${fibre(i).hex}" id="${r.id}">
+                <div class="entry-rail${fibre(i).nom === "blanc" ? " rail-white" : ""}" aria-hidden="true"></div>
+                <div class="entry-body">
+                    <p class="entry-meta">${r.categorieLabel}, ${r.periode}</p>
+                    <h3>${r.titre}</h3>
+                    <p>${r.resume}</p>
+                    ${codes(r.competencesValidees)}
+                    <p class="entry-actions">
+                        <button type="button" class="text-button" data-open="${r.id}">Lire la fiche complète</button>
+                        ${r.liens.siteExterne ? `<a href="${r.liens.siteExterne}" target="_blank" rel="noopener">${r.liens.siteExterne.replace(/^https?:\/\//, "")}</a>` : ""}
+                        ${r.liens.github ? `<a href="${r.liens.github}" target="_blank" rel="noopener">Code sur GitHub</a>` : ""}
+                    </p>
+                </div>
+            </article>`).join("");
+    }
 
-        if (feedback) {
-            feedback.className = "form-feedback success";
-            feedback.textContent = "Ouverture de votre messagerie pour envoyer le message à " + dest + ".";
-        }
-        form.reset();
-    });
-}
+    /* ---------- Fiche détaillée ---------- */
+    function openFiche(id) {
+        const i = D.realisations.findIndex(r => r.id === id);
+        if (i < 0) return;
+        const r = D.realisations[i];
+        const etapes = r.etapes.map(e => e.replace(/^\s*\d+\.\s*/, ""));
+        const captures = r.captures || [];
+        const figures = captures.filter(c => c.image).map(c =>
+            `<figure class="proof"><a href="${c.image}" target="_blank" rel="noopener"><img src="${c.image}" alt="${c.titre}" loading="lazy"></a><figcaption><strong>${c.titre}.</strong> ${c.legende}</figcaption></figure>`).join("");
+        const items = captures.filter(c => !c.image).map(c =>
+            `<li><strong>${c.titre}.</strong> ${c.legende} <em>Présenté au jury lors de l'oral.</em></li>`).join("");
 
-function initScrollAnimations() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("fade-in-up");
-            }
+        const docs = [];
+        if (r.liens.docPdf) docs.push(`<li><a href="${r.liens.docPdf}" target="_blank" rel="noopener">Dossier technique (PDF)</a></li>`);
+        else if (r.liens.docOral) docs.push(`<li>Dossier technique (schémas, configurations, recette) présenté au jury lors de l'oral : l'infrastructure du client est confidentielle.</li>`);
+        if (r.liens.siteExterne) docs.push(`<li><a href="${r.liens.siteExterne}" target="_blank" rel="noopener">${r.liens.siteExterne.replace(/^https?:\/\//, "")}</a></li>`);
+        if (r.liens.siteSecondaire) docs.push(`<li><a href="${r.liens.siteSecondaire}" target="_blank" rel="noopener">${r.liens.siteSecondaire.replace(/^https?:\/\//, "")}</a></li>`);
+        if (r.liens.github) docs.push(`<li><a href="${r.liens.github}" target="_blank" rel="noopener">Dépôt GitHub</a></li>`);
+
+        $("[data-fiche-body]").innerHTML = `
+            <header class="fiche-head" style="--fibre:${fibre(i).hex}">
+                <p class="entry-meta">Port ${String(i + 1).padStart(2, "0")}, fibre ${fibre(i).nom}. ${r.categorieLabel}, ${r.periode}, ${r.lieu}</p>
+                <h2 id="fiche-title">${r.titre}</h2>
+                <p class="fiche-sub">${r.sousTitre}</p>
+            </header>
+            <div class="fiche-grid">
+                <div class="fiche-main">
+                    <h3>Contexte</h3><p>${r.contexte}</p>
+                    <h3>Besoin</h3><p>${r.besoin}</p>
+                    <h3>Objectifs</h3>${list(r.objectifs)}
+                    <h3>Déroulement</h3>${list(etapes, "ol")}
+                    <h3>Difficultés et solutions</h3>
+                    <dl class="problems">${r.difficultesSolutions.map(d =>
+                        `<dt>${d.difficulte}</dt><dd>${d.solution}</dd>`).join("")}</dl>
+                    <h3>Résultats</h3><p>${r.resultats}</p>
+                    ${figures || items ? `<h3>Preuves et livrables</h3>${figures}${items ? `<ul class="proof-list">${items}</ul>` : ""}` : ""}
+                </div>
+                <aside class="fiche-side">
+                    <h3>Compétences validées</h3>
+                    <ul class="comp-list">${r.competencesValidees.map(code => {
+                        const c = competence(code);
+                        return `<li><span class="code">${c.id}</span> ${c.intitule}</li>`;
+                    }).join("")}</ul>
+                    <h3>Environnement technique</h3>${list(r.environnementTechnique)}
+                    <h3>Technologies</h3><p>${r.technologies.join(", ")}</p>
+                    ${docs.length ? `<h3>Documents</h3><ul>${docs.join("")}</ul>` : ""}
+                </aside>
+            </div>`;
+
+        const dialog = $("[data-fiche]");
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+        dialog.querySelector(".fiche-inner").scrollTop = 0;
+    }
+
+    /* ---------- Alternance ---------- */
+    function renderExperiences() {
+        $("[data-experiences]").innerHTML = D.experiences.map(e => `
+            <article class="entry entry-plain">
+                <div class="entry-body">
+                    <p class="entry-meta">${e.periode}</p>
+                    <h3>${e.poste}</h3>
+                    <p class="entry-org"><a href="${e.siteWeb}" target="_blank" rel="noopener">${e.entreprise}</a>, ${e.lieu}. ${e.type}.</p>
+                    <p>${e.contexte}</p>
+                    ${list(e.missions)}
+                    <p class="tech-line">${e.technologies.join(", ")}</p>
+                    ${codes(e.competencesMobilisees)}
+                </div>
+            </article>`).join("");
+    }
+
+    /* ---------- Compétences techniques ---------- */
+    function renderSkills() {
+        const groups = {};
+        D.competencesTechniques.forEach(s => (groups[s.categorie] = groups[s.categorie] || []).push(s));
+        $("[data-skills]").innerHTML = Object.keys(groups).map(cat => `
+            <div class="skill-group">
+                <h3>${CATEGORIES[cat] || cat}</h3>
+                <dl>${groups[cat].map(s => `<dt>${s.nom}</dt><dd>${s.detail}</dd>`).join("")}</dl>
+            </div>`).join("");
+    }
+
+    /* ---------- Veille ---------- */
+    function renderVeille() {
+        const v = D.veille;
+        $("[data-veille]").innerHTML = `
+            <h3 class="veille-subject">${v.sujet}</h3>
+            <blockquote class="question"><p>${v.problematique}</p></blockquote>
+            <p class="prose">${v.justification}</p>
+
+            <h3>Ce qu'il faut retenir</h3>
+            <dl class="keypoints">${v.pointsCles.map(p => `<dt>${p.titre}</dt><dd>${p.texte}</dd>`).join("")}</dl>
+
+            <h3>Méthode</h3>
+            <div class="table-wrap">
+                <table class="method">
+                    <thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Usage</th></tr></thead>
+                    <tbody>${v.methodologie.map(m => `
+                        <tr>
+                            <th scope="row">${m.lien ? `<a href="${m.lien}" target="_blank" rel="noopener">${m.outil}</a>` : m.outil}</th>
+                            <td>${m.type}</td>
+                            <td>${m.description}</td>
+                        </tr>`).join("")}</tbody>
+                </table>
+            </div>
+
+            <h3>Articles suivis</h3>
+            <ol class="articles">${v.articles.map(a => `
+                <li>
+                    <p class="entry-meta">${a.date}, ${a.source}</p>
+                    <h4>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${a.titre}</a>` : a.titre}</h4>
+                    <p>${a.resume}</p>
+                    <p class="impact"><strong>Pour mon métier :</strong> ${a.impactSISR}</p>
+                </li>`).join("")}</ol>
+
+            <h3>Conclusion</h3>
+            <p class="prose">${v.conclusion}</p>`;
+    }
+
+    /* ---------- BTS SIO ---------- */
+    function renderBts() {
+        const b = D.btsSio;
+        $("[data-bts-intro]").textContent = b.introduction;
+        $("[data-exams]").innerHTML = `
+            <thead><tr><th scope="col">Épreuve</th><th scope="col">Intitulé</th><th scope="col">Forme</th><th scope="col">Coeff.</th></tr></thead>
+            <tbody>${b.epreuves.map(e => `
+                <tr>
+                    <th scope="row" class="nowrap">${e.code.replace("Épreuve ", "")}</th>
+                    <td><strong>${e.intitule}</strong><span class="row-meta">${e.blocLie}</span></td>
+                    <td>${e.modalite}</td>
+                    <td class="nowrap">${e.coefficient.replace("Coeff. ", "")}</td>
+                </tr>`).join("")}</tbody>`;
+    }
+
+    /* ---------- CV ---------- */
+    function renderCV() {
+        const c = D.cv, p = D.profil;
+        $("[data-cv]").innerHTML = `
+            <header class="cv-head">
+                <h3>${p.nomComplet}</h3>
+                <p>${c.titrePoste}</p>
+                <p class="cv-contact">${p.localisation}. <a href="mailto:${p.email}">${p.email}</a>. <a href="${p.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
+            </header>
+            <p>${c.accroche}</p>
+            <h4>Formation</h4>
+            ${c.formation.map(f => `<div class="cv-item"><p class="cv-when">${f.periode}</p><div><p><strong>${f.diplome}</strong></p><p>${f.etablissement}</p><p>${f.details}</p></div></div>`).join("")}
+            <h4>Expérience</h4>
+            ${c.experiencesResume.map(e => `<div class="cv-item"><p class="cv-when">${e.periode}</p><div><p><strong>${e.poste}</strong>, ${e.entreprise}</p>${list(e.points)}</div></div>`).join("")}
+            <h4>Projets personnels</h4>
+            ${list(c.projetsPhares)}
+            <h4>Langues et atouts</h4>
+            ${list(c.languesEtAtouts)}`;
+        $("[data-print]").addEventListener("click", () => window.print());
+    }
+
+    /* ---------- Contact & mentions ---------- */
+    function renderContact() {
+        const p = D.profil;
+        $("[data-contact]").innerHTML = `
+            <li><span>E-mail</span><a href="mailto:${p.email}">${p.email}</a></li>
+            <li><span>LinkedIn</span><a href="${p.linkedin}" target="_blank" rel="noopener">${p.linkedinLabel}</a></li>
+            <li><span>GitHub</span><a href="${p.github}" target="_blank" rel="noopener">${p.githubLabel}</a></li>
+            <li><span>Localisation</span>${p.localisation}</li>`;
+        $$('[data-link="linkedin"]').forEach(a => (a.href = p.linkedin));
+        $$('[data-link="github"]').forEach(a => (a.href = p.github));
+
+        const labels = {
+            editeur: "Éditeur", contact: "Contact", hebergeur: "Hébergeur", objet: "Objet du site",
+            donneesPersonnelles: "Données personnelles", proprieteIntellectuelle: "Propriété intellectuelle"
+        };
+        $("[data-legal]").innerHTML = Object.entries(D.mentionsLegales)
+            .map(([k, v]) => `<dt>${labels[k] || k}</dt><dd>${v}</dd>`).join("");
+    }
+
+    /* ---------- Sommaire ---------- */
+    function renderToc() {
+        const items = $$("main section[id] > h2").map(h =>
+            `<li><a href="#${h.parentElement.id}" data-toc-link="${h.parentElement.id}">${h.textContent}</a></li>`).join("");
+        $$("[data-toc]").forEach(ol => (ol.innerHTML = items));
+
+        $$(".toc-mobile a").forEach(a => a.addEventListener("click", () => a.closest("details").removeAttribute("open")));
+
+        if (!("IntersectionObserver" in window)) return;
+        const links = $$("[data-toc-link]");
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                links.forEach(l => l.toggleAttribute("aria-current", l.dataset.tocLink === en.target.id));
+            });
+        }, { rootMargin: "-30% 0px -60% 0px" });
+        $$("main section[id]").forEach(s => io.observe(s));
+    }
+
+    /* ---------- Événements ---------- */
+    function bindEvents() {
+        document.addEventListener("click", e => {
+            const btn = e.target.closest("[data-open]");
+            if (btn) openFiche(btn.dataset.open);
         });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+        const dialog = $("[data-fiche]");
+        dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+    }
 
-    document.querySelectorAll("section:not(.hero)").forEach(section => {
-        observer.observe(section);
-    });
-}
-
-function initBackToTop() {
-    const btn = document.getElementById("back-to-top");
-    if (!btn) return;
-
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 400) {
-            btn.classList.add("visible");
-        } else {
-            btn.classList.remove("visible");
-        }
-    }, { passive: true });
-
-    btn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-}
+    renderPorts();
+    renderPresentation();
+    renderMatrix();
+    renderRealisations();
+    renderExperiences();
+    renderSkills();
+    renderVeille();
+    renderBts();
+    renderCV();
+    renderContact();
+    renderToc();
+    bindEvents();
+})();

@@ -15,15 +15,13 @@ mysite/
 ├── public/                                  # Racine du site statique (embarquée dans le binaire Go)
 │   ├── index.html                           # Structure HTML5 sémantique et accessible (sans photo ni certifications)
 │   ├── css/
-│   │   └── style.css                        # Feuille de style CSS3 (Thèmes Sombre & Clair, Responsive, Print)
+│   │   └── style.css                        # Feuille de style (dossier technique, responsive, impression du CV)
 │   ├── js/
 │   │   ├── data.js                          # TOUTES les données centralisées (Ingetis, BoucheCousue, réalisations, veille, CV)
 │   │   └── main.js                          # Logique Vanilla JS (rendu dynamique, filtres, modales, thème)
 │   ├── docs/
 │   │   ├── tableau-de-synthese-e5.pdf         # Tableau de synthèse officiel en PDF téléchargeable
 │   │   └── tableau-de-synthese-e5.png         # Aperçu haute définition du tableau officiel
-│   ├── styles.css                           # Redirection @import vers css/style.css
-│   ├── script.js                            # Script de compatibilité
 │   ├── robots.txt                           # Directives d'indexation
 │   └── sitemap.xml                          # Plan du site SEO
 ├── main.go                                  # Serveur Go (site public, /health, HTTPS forcé + HSTS)
@@ -41,7 +39,7 @@ Toutes les informations affichées sur le site sont regroupées dans un unique f
 - **`PORTFOLIO_DATA.profil`** : votre nom, option (`SISR`), école (`Ingetis Paris 5e`), entreprise (`BoucheCousue`), email, liens GitHub/LinkedIn et lignes du terminal d'accueil.
 - **`PORTFOLIO_DATA.aPropos`** : votre présentation, vos objectifs de poursuite d'études (Bachelor / Mastère chez Ingetis) et vos qualités.
 - **`PORTFOLIO_DATA.btsSio`** : présentation des options SISR / SLAM et des épreuves E5, E6, E7.
-- **`PORTFOLIO_DATA.referentiel` & `competencesTechniques`** : les 3 blocs officiels du référentiel BTS SIO et vos jauges techniques filtrables (`reseau`, `wifi`, `systeme`, `securite`, `code`).
+- **`PORTFOLIO_DATA.referentiel` & `competencesTechniques`** : les 3 blocs officiels du référentiel BTS SIO et vos compétences techniques groupées par domaine (`reseau`, `wifi`, `systeme`, `securite`, `code`).
 - **`PORTFOLIO_DATA.experiences`** : la timeline de votre alternance (2j école Ingetis / 3j entreprise BoucheCousue).
 - **`PORTFOLIO_DATA.realisations`** : vos fiches détaillées pour l'oral (Siège social LAN/Wi-Fi, Interconnexion L3 100 Gb/s, Support/Infogérance, Mirror, Proxmox VE, Portugal Towers & CellularFR, Edge Linky TIC).
 - **`PORTFOLIO_DATA.tableauSynthese`** : les lignes du tableau interactif croisant vos réalisations avec les 6 compétences du Bloc 1 (`B1.1` à `B1.6`).

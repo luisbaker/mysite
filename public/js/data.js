@@ -387,6 +387,7 @@ const PORTFOLIO_DATA = {
     realisations: [
         {
             id: "real-siege-lan",
+            nomCourt: "Siège social LAN et Wi-Fi",
             titre: "Déploiement réseau LAN & Wi-Fi haute densité d'un siège social",
             sousTitre: "En entreprise (BoucheCousue) · Immeuble de 11 000 m² sur 9 étages (~900 postes)",
             categorie: "alternance",
@@ -444,6 +445,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "real-liaison-100g",
+            nomCourt: "Liaison L3 100 Gb/s",
             titre: "Interconnexion fibre optique L3 inter-sites à 100 Gb/s",
             sousTitre: "En entreprise (BoucheCousue) · Routage niveau 3 Paris ↔ Montreuil",
             categorie: "alternance",
@@ -500,6 +502,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "real-infogerance",
+            nomCourt: "Support et infogérance",
             titre: "Support, Infogérance, Audits Wi-Fi & Sûreté IP multi-clients",
             sousTitre: "BoucheCousue · Gestion de parc, FTTH/FTTO + failover 4G/5G & Coworkings",
             categorie: "alternance",
@@ -558,6 +561,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "real-mirror",
+            nomCourt: "Miroir Linux",
             titre: "Mirror — Serveur miroir public de distributions Linux",
             sousTitre: "mirror.bakertelekom.fr · Synchronisation rsync, serveur HTTP & métriques",
             categorie: "formation",
@@ -608,6 +612,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "real-proxmox",
+            nomCourt: "Serveur Proxmox VE",
             titre: "Serveur dédié Proxmox VE — Virtualisation & Hébergement",
             sousTitre: "Hyperviseur KVM/LXC · Machines Debian, réseau virtuel & sauvegardes",
             categorie: "formation",
@@ -659,6 +664,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "real-telecoms",
+            nomCourt: "Cartographie 4G/5G",
             titre: "Portugal Towers & CellularFR — Cartographie des réseaux 4G/5G",
             sousTitre: "portugaltowers.eu & cellularfr.fr · Bases de données cellulaires & App Android",
             categorie: "formation",
@@ -707,6 +713,7 @@ const PORTFOLIO_DATA = {
         },
         {
             id: "real-linky",
+            nomCourt: "Pilote Linky TIC",
             titre: "Edge Linky TIC — Driver IoT SmartThings pour compteur Linky",
             sousTitre: "Open-source sur GitHub · Lua, IoT & Télé-Information Client",
             categorie: "formation",
