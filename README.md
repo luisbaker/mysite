@@ -12,7 +12,7 @@ Ce site sert de support officiel pour les épreuves professionnelles du BTS SIO 
 mysite/
 ├── docs/
 │   └── tableau-de-synthese-e5.xlsx          # Tableau de synthèse E5 source (modèle officiel 2026)
-├── public/                                  # Racine du site statique (servie par Express ou GitHub Pages)
+├── public/                                  # Racine du site statique (embarquée dans le binaire Go)
 │   ├── index.html                           # Structure HTML5 sémantique et accessible (sans photo ni certifications)
 │   ├── css/
 │   │   └── style.css                        # Feuille de style CSS3 (Thèmes Sombre & Clair, Responsive, Print)
@@ -32,8 +32,9 @@ mysite/
 │   ├── script.js                            # Script de compatibilité
 │   ├── robots.txt                           # Directives d'indexation
 │   └── sitemap.xml                          # Plan du site SEO
-├── server.js                                # Serveur Express pour Koyeb (+ contrôle d'accès SITE_CODE & /health)
-├── package.json                             # Dépendances Node.js (Express)
+├── main.go                                  # Serveur Go (code d'accès SITE_CODE, /health, HTTPS forcé + HSTS)
+├── go.mod                                   # Module Go (aucune dépendance externe)
+├── Dockerfile                               # Build Koyeb : binaire statique dans une image distroless
 └── README.md                                # Documentation complète
 ```
 
@@ -66,14 +67,17 @@ Il vous suffit d'écraser ces fichiers dans `public/docs/` avec vos PDF définit
 
 ---
 
-## 2. Lancer le site en local ou sur Koyeb (avec `server.js`)
+## 2. Lancer le site en local ou sur Koyeb (serveur Go)
+
+En local (Go 1.23 ou plus) :
 
 ```bash
-npm install
-SITE_CODE=moncode npm start
+SITE_CODE=moncode go run .
 ```
 
 Puis ouvrez `http://localhost:3000`.
+
+Sur Koyeb, le service est construit à partir du `Dockerfile` (builder **Dockerfile**, sans commande de build personnalisée). Le serveur écoute sur `$PORT` (8000 par défaut dans l'image) et redirige automatiquement tout accès HTTP vers HTTPS.
 
 ---
 
