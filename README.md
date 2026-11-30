@@ -46,6 +46,16 @@ Toutes les informations affichées sur le site sont regroupées dans un unique f
 - **`PORTFOLIO_DATA.veille`** : votre dossier de veille technologique sur le **Wi-Fi 7 (802.11be)** (problématique, méthodologie, articles datés et conclusion).
 - **`PORTFOLIO_DATA.cv`** : l'aperçu imprimable de votre CV (bouton « Imprimer / enregistrer en PDF »).
 
+### Mettre à jour le tableau de synthèse (xlsx, PDF, aperçu)
+Les réalisations du tableau officiel sont listées dans `tools/tableau_synthese.py`. Après modification :
+
+```bash
+pip install openpyxl
+python tools/tableau_synthese.py
+```
+
+Le script remplit `docs/tableau-de-synthese-e5.xlsx` et régénère `public/docs/tableau-de-synthese-e5.pdf` et `.png` avec Microsoft Edge. Pensez à reporter les mêmes lignes dans `PORTFOLIO_DATA.tableauSynthese`. Les périodes (JJ/MM/AA) et le n° de candidat restent à compléter sur la version papier.
+
 ### Ajouter un dossier technique ou une capture (preuves)
 Aucun lien ne pointe vers un PDF vide : tant qu'un dossier n'est pas fourni, la fiche indique qu'il est présenté au jury lors de l'oral.
 

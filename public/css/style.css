@@ -1158,3 +1158,19 @@ tbody th {
     color: var(--muted);
     font-size: 0.98rem;
 }
+
+/* Tableau de synthèse : en-têtes de groupe (formation, 1re année, 2e année) */
+.matrix .group-row th {
+    padding-top: 1.25rem;
+    border-bottom: 1px solid var(--ink);
+    font-weight: 700;
+    font-stretch: 105%;
+}
+
+.matrix .group-row:hover {
+    background: none;
+}
+
+.plain-title {
+    font-weight: 600;
+}

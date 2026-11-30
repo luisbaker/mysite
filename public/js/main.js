@@ -89,13 +89,19 @@
         const cols = D.referentiel.bloc1.competences;
         const head = `<thead><tr><th scope="col">Réalisation</th><th scope="col">Période</th>${cols.map(c =>
             `<th scope="col" class="col-code"><abbr title="${c.intitule}">${c.id}</abbr></th>`).join("")}</tr></thead>`;
+        let groupe = "";
         const body = D.tableauSynthese.map(row => {
             const idx = D.realisations.findIndex(r => r.id === row.realisationId);
             const title = idx >= 0
                 ? `<button type="button" class="link-button" data-open="${row.realisationId}">${swatch(idx)}${row.titre}</button>`
-                : `<a href="#veille">${row.titre}</a>`;
-            return `<tr>
-                <th scope="row">${title}<span class="row-meta">${row.categorie}, ${row.lieu}</span></th>
+                : row.realisationId === "section-veille"
+                    ? `<a href="#veille">${row.titre}</a>`
+                    : `<span class="plain-title">${row.titre}</span>`;
+            const entete = row.categorie !== groupe
+                ? `<tr class="group-row"><th colspan="${cols.length + 2}" scope="rowgroup">${(groupe = row.categorie)}</th></tr>`
+                : "";
+            return `${entete}<tr>
+                <th scope="row">${title}<span class="row-meta">${row.lieu}</span></th>
                 <td class="nowrap">${row.periode}</td>
                 ${cols.map(c => row.competences.includes(c.id)
                     ? `<td class="mark"><span aria-hidden="true">●</span><span class="visually-hidden">${c.id} mobilisée</span></td>`

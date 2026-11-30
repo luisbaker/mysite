@@ -765,54 +765,21 @@ const PORTFOLIO_DATA = {
     // 7. TABLEAU DE SYNTHÈSE OFFICIEL (CROISEMENT RÉALISATIONS × BLOC 1)
     // ------------------------------------------------------------------------
     tableauSynthese: [
-        {
-            titre: "Déploiement réseau LAN & Wi-Fi d'un nouveau siège social (11 000 m², 9 étages, ~900 postes)",
-            lieu: "BoucheCousue",
-            periode: "2025 – 2026",
-            categorie: "En entreprise",
-            realisationId: "real-siege-lan",
-            competences: ["B1.4", "B1.5"]
-        },
-        {
-            titre: "Interconnexion fibre optique L3 inter-sites à 100 Gb/s (Paris ↔ Montreuil)",
-            lieu: "BoucheCousue",
-            periode: "2025 – 2026",
-            categorie: "En entreprise",
-            realisationId: "real-liaison-100g",
-            competences: ["B1.4", "B1.5"]
-        },
-        {
-            titre: "Support, infogérance des clients, audits Wi-Fi et gestion de parc",
-            lieu: "BoucheCousue",
-            periode: "2024 – 2026",
-            categorie: "En entreprise",
-            realisationId: "real-infogerance",
-            competences: ["B1.1", "B1.2", "B1.5"]
-        },
-        {
-            titre: "Mirror (mirror.bakertelekom.fr) & Serveur dédié Proxmox VE",
-            lieu: "Ingetis / Perso",
-            periode: "2024 – 2026",
-            categorie: "En formation / Personnel",
-            realisationId: "real-mirror",
-            competences: ["B1.1", "B1.5"]
-        },
-        {
-            titre: "Portugal Towers (portugaltowers.eu) & CellularFR (cellularfr.fr)",
-            lieu: "Ingetis / Perso",
-            periode: "2024 – 2026",
-            categorie: "En formation / Personnel",
-            realisationId: "real-telecoms",
-            competences: ["B1.3", "B1.5"]
-        },
-        {
-            titre: "Veille technologique sur le Wi-Fi 7 (IEEE 802.11be) & Portfolio BTS SIO",
-            lieu: "Ingetis Paris",
-            periode: "2024 – 2026",
-            categorie: "En formation",
-            realisationId: "section-veille",
-            competences: ["B1.6"]
-        }
+        {"titre": "Veille technologique : le Wi-Fi 7 (IEEE 802.11be)", "lieu": "Ingetis Paris", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "section-veille", "competences": ["B1.6"]},
+        {"titre": "Portfolio BTS SIO : serveur Go, HTTPS forcé, déploiement continu sur Koyeb", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": null, "competences": ["B1.3", "B1.5", "B1.6"]},
+        {"titre": "Miroir public de distributions Linux (mirror.bakertelekom.fr, Debian, rsync)", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "real-mirror", "competences": ["B1.1", "B1.5"]},
+        {"titre": "Serveur dédié Proxmox VE : virtualisation KVM/LXC, sauvegardes planifiées", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "real-proxmox", "competences": ["B1.1", "B1.5"]},
+        {"titre": "Portugal Towers et CellularFR : cartographie des réseaux mobiles 4G/5G", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "real-telecoms", "competences": ["B1.3", "B1.5"]},
+        {"titre": "Pilote SmartThings Edge pour la téléinformation Linky (Lua, GitHub)", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "real-linky", "competences": ["B1.5", "B1.6"]},
+        {"titre": "Support N1/N2 et infogérance des clients : tickets, Microsoft 365, Jamf", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.2"]},
+        {"titre": "Installation de switchs PoE et de bornes Wi-Fi Meraki / UniFi : VLAN, réseau invité isolé", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": null, "competences": ["B1.1", "B1.5"]},
+        {"titre": "Téléphonie sur IP et salles de visioconférence", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": null, "competences": ["B1.2", "B1.5"]},
+        {"titre": "Sûreté IP : caméras, interphones 2N, alarmes Ajax", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": null, "competences": ["B1.1", "B1.5"]},
+        {"titre": "Réseau LAN et Wi-Fi haute densité du nouveau siège social d'un client (11 000 m², 9 étages, ~900 postes)", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-siege-lan", "competences": ["B1.4", "B1.5"]},
+        {"titre": "Liaison L3 inter-sites à 100 Gb/s sur fibre dédiée (Paris – Montreuil)", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-liaison-100g", "competences": ["B1.4", "B1.5"]},
+        {"titre": "Audits Wi-Fi sur site : sonde radio, cartes de couverture, plan de fréquences", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.2"]},
+        {"titre": "Réseaux de coworkings : Wi-Fi haute densité et cloisonnement entre entreprises", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": null, "competences": ["B1.1", "B1.5"]},
+        {"titre": "Liens FTTH/FTTO avec bascule automatique sur secours 4G/5G", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.5"]}
     ],
 
     // ------------------------------------------------------------------------
