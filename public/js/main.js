@@ -139,7 +139,7 @@
 
         const docs = [];
         if (r.liens.docPdf) docs.push(`<li><a href="${r.liens.docPdf}" target="_blank" rel="noopener">Dossier technique (PDF)</a></li>`);
-        else if (r.liens.docOral) docs.push(`<li>Dossier technique (schémas, configurations, recette) présenté au jury lors de l'oral : l'infrastructure du client est confidentielle.</li>`);
+        else if (r.liens.docOral) docs.push(`<li>Dossier technique (schémas, configurations, recette) anonymisé en raison d'un accord de confidentialité : les éléments complets peuvent être présentés au jury sur demande.</li>`);
         if (r.liens.siteExterne) docs.push(`<li><a href="${r.liens.siteExterne}" target="_blank" rel="noopener">${r.liens.siteExterne.replace(/^https?:\/\//, "")}</a></li>`);
         if (r.liens.siteSecondaire) docs.push(`<li><a href="${r.liens.siteSecondaire}" target="_blank" rel="noopener">${r.liens.siteSecondaire.replace(/^https?:\/\//, "")}</a></li>`);
         if (r.liens.github) docs.push(`<li><a href="${r.liens.github}" target="_blank" rel="noopener">Dépôt GitHub</a></li>`);
