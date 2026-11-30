@@ -865,6 +865,13 @@ const PORTFOLIO_DATA = {
                 description: "Abonnement aux ingénieurs radio (CWNE), aux pages constructeurs et aux listes de diffusion spécialisées en réseaux et infrastructures IT."
             },
             {
+                outil: "Numerama",
+                type: "Presse tech française",
+                icone: "fas fa-newspaper",
+                description: "Lecture régulière des actualités Wi-Fi, télécoms et cybersécurité, complétée par Frandroid et 01net pour l'arrivée des box et terminaux compatibles Wi-Fi 7 sur le marché français.",
+                lien: "https://www.numerama.com"
+            },
+            {
                 outil: "Flux RSS / Agrégateur (Feedly & Alertes)",
                 type: "Agrégation automatisée",
                 icone: "fas fa-rss",
