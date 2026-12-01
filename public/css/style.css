@@ -422,6 +422,81 @@ button { font: inherit; color: inherit; }
 
 .patch-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 
+/* ---------- 7b. Labo perso : baie 19 pouces ---------- */
+.rack {
+    max-width: 920px;
+    padding: 10px 0 14px;
+    background: var(--screen);
+    border: 1px solid var(--screen-line);
+    border-radius: 6px;
+    color: var(--screen-ink);
+    box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.6);
+}
+.rack-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 18px 12px;
+    font-size: 0.72rem;
+    color: var(--screen-mute);
+}
+.rack-unit {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr) 26px;
+    min-height: calc(var(--u) * 58px);
+    border-top: 1px solid var(--screen-line);
+}
+.rack-unit:last-child { border-bottom: 1px solid var(--screen-line); }
+/* Montants de la baie, avec les trous de fixation */
+.rack-ear {
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    font-size: 0.68rem;
+    color: var(--screen-mute);
+    background:
+        radial-gradient(circle at 46px 50%, #000 0 3px, transparent 3.5px) 0 0 / 100% 29px repeat-y,
+        #1a2228;
+    border-right: 1px solid var(--screen-line);
+}
+.rack-ear-r {
+    padding: 0;
+    background:
+        radial-gradient(circle at 12px 50%, #000 0 3px, transparent 3.5px) 0 0 / 100% 29px repeat-y,
+        #1a2228;
+    border-right: 0;
+    border-left: 1px solid var(--screen-line);
+}
+.rack-face {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding: 12px 18px;
+    min-width: 0;
+    background: linear-gradient(#20292f, #182026);
+}
+.rack-id { min-width: 0; }
+.rack-name { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: 1.02rem; }
+.rack-sub { font-size: 0.74rem; color: var(--screen-mute); }
+.rack-io { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.rack-leds { display: inline-flex; gap: 6px; }
+.rack-leds .led-act { background: #e3b505; box-shadow: 0 0 6px #e3b505; }
+.rack-links { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; }
+.rack-links a { font-family: var(--mono); font-size: 0.78rem; color: #8fb8ff; }
+.rack-open {
+    padding: 5px 10px;
+    border: 1px solid #3a4852;
+    border-radius: var(--radius);
+    background: #0f1519;
+    color: var(--screen-ink);
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+.rack-open:hover { border-color: var(--screen-ink); }
+.rack-blank .rack-face { background: repeating-linear-gradient(90deg, #141b20 0 6px, #11171b 6px 12px); }
+.rack-blank p { font-size: 0.74rem; color: var(--screen-mute); }
+
 /* ---------- 8. Tableau de synthèse ---------- */
 .table-card { background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .table-toolbar {
@@ -722,6 +797,8 @@ button { font: inherit; color: inherit; }
 .form-status.is-error { color: var(--warn); }
 .form-status.is-ok { color: var(--up); }
 .contact-form .btn { align-self: flex-start; }
+.contact-alt { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.contact-alt p { color: var(--ink-soft); }
 
 /* ---------- 16. Pied de page & bouton haut ---------- */
 .footer { padding: 26px 0; background: var(--bg); font-size: 0.88rem; color: var(--ink-mute); }
@@ -841,6 +918,9 @@ button { font: inherit; color: inherit; }
     .patch-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px 4px; }
     .patch-port { flex-direction: row; align-items: center; }
     .patch-num { font-size: 1.1rem; }
+    .rack-unit { grid-template-columns: 44px minmax(0, 1fr) 14px; }
+    .rack-ear { padding-left: 6px; font-size: 0.6rem; background: #1a2228; }
+    .rack-ear-r { background: #1a2228; }
     .patch-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; }
     .timeline-item, .log-entry { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .skill-groups, .key-grid, .options-grid, .about-grid, .contact-grid, .cv-cols { grid-template-columns: minmax(0, 1fr); }

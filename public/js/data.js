@@ -30,7 +30,7 @@ const PORTFOLIO_DATA = {
         cvPdf: "", // Déposez votre CV dans public/docs/ et indiquez son chemin ici
         tableauSynthesePdf: "docs/tableau-de-synthese-e5.pdf",
         tableauSyntheseImg: "docs/tableau-de-synthese-e5.png",
-        email: "iluisferreira1516@gmail.com",
+        email: "", // Laissé vide volontairement : l'adresse n'est pas affichée sur le site
         github: "https://github.com/luisbaker",
         githubLabel: "github.com/luisbaker",
         linkedin: "https://www.linkedin.com/in/luis-ferreira-5aa571257/",
@@ -958,7 +958,7 @@ const PORTFOLIO_DATA = {
     // ------------------------------------------------------------------------
     mentionsLegales: {
         editeur: "Luis Ferreira — Étudiant en BTS SIO option SISR (École Ingetis Paris 5e)",
-        contact: "iluisferreira1516@gmail.com",
+        contact: "Par message LinkedIn (Luis Ferreira)",
         hebergeur: "GitHub Pages (GitHub, Inc. — 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA) / Koyeb (Koyeb SAS, Paris, France)",
         objet: "Portfolio personnel et pédagogique réalisé dans le cadre des épreuves professionnelles (E5, E6, E7) du BTS Services Informatiques aux Organisations (SIO).",
         donneesPersonnelles: "Ce site ne dépose aucun cookie publicitaire ou de pistage. Le seul stockage local (localStorage) sert à mémoriser votre préférence d'affichage (thème clair ou sombre). Les données saisies dans le formulaire de contact servent exclusivement à répondre à votre message.",

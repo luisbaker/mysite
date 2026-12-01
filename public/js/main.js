@@ -145,6 +145,43 @@
         }));
     }
 
+    /* ---------- Labo perso : les projets personnels montés dans une baie ---------- */
+    function renderRack() {
+        // Hauteur en unités de baie (U) : le serveur Proxmox occupe 2U, le reste 1U
+        const HAUTEUR = { "real-proxmox": 2 };
+        let u = 1;
+        const units = D.realisations
+            .map((r, i) => ({ r, i }))
+            .filter(({ r }) => r.categorie === "formation")
+            .map(({ r, i }) => {
+                const h = HAUTEUR[r.id] || 1;
+                const pos = h > 1 ? `U${pad(u)}-${pad(u + h - 1)}` : `U${pad(u)}`;
+                u += h;
+                const liens = [r.liens.siteExterne, r.liens.siteSecondaire, r.liens.github].filter(Boolean)
+                    .map(l => `<a href="${l}" target="_blank" rel="noopener">${l.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>`).join("");
+                return `
+                <div class="rack-unit" style="--u:${h}">
+                    <span class="rack-ear mono" aria-hidden="true">${pos}</span>
+                    <div class="rack-face">
+                        <div class="rack-id">
+                            <p class="rack-name">${r.nomCourt || r.titre}</p>
+                            <p class="rack-sub mono">${r.sousTitre}</p>
+                        </div>
+                        <div class="rack-io">
+                            <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-act"></span></span>
+                            ${liens ? `<span class="rack-links">${liens}</span>` : ""}
+                            <button type="button" class="rack-open" data-open="${r.id}">Fiche <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                    <span class="rack-ear rack-ear-r" aria-hidden="true"></span>
+                </div>`;
+            }).join("");
+        $("[data-rack]").innerHTML = `
+            <div class="rack-top mono"><span>Baie 19" · labo perso</span><span>${u - 1}U occupés</span></div>
+            ${units}
+            <div class="rack-unit rack-blank" style="--u:1"><span class="rack-ear mono" aria-hidden="true">U${pad(u)}</span><div class="rack-face"><p class="mono">Emplacement libre · prochain projet</p></div><span class="rack-ear rack-ear-r" aria-hidden="true"></span></div>`;
+    }
+
     /* ---------- Fiche détaillée (modale) ---------- */
     function openFiche(id) {
         const i = D.realisations.findIndex(r => r.id === id);
@@ -381,7 +418,7 @@
                 <p class="cv-title">${c.titrePoste}</p>
                 <p class="cv-contact">
                     <span>${p.localisation}</span>
-                    <a href="mailto:${p.email}">${p.email}</a>
+                    ${p.email ? `<a href="mailto:${p.email}">${p.email}</a>` : ""}
                     <a href="${p.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
                     <a href="${p.github}" target="_blank" rel="noopener">GitHub</a>
                 </p>
@@ -420,7 +457,7 @@
     function renderContact() {
         const p = D.profil;
         $("[data-contact]").innerHTML = `
-            <div><dt>E-mail</dt><dd><a href="mailto:${p.email}">${p.email}</a></dd></div>
+            ${p.email ? `<div><dt>E-mail</dt><dd><a href="mailto:${p.email}">${p.email}</a></dd></div>` : ""}
             <div><dt>LinkedIn</dt><dd><a href="${p.linkedin}" target="_blank" rel="noopener">${p.linkedinLabel}</a></dd></div>
             <div><dt>GitHub</dt><dd><a href="${p.github}" target="_blank" rel="noopener">${p.githubLabel}</a></dd></div>
             <div><dt>Localisation</dt><dd>${p.localisation}</dd></div>`;
@@ -438,6 +475,15 @@
     function bindContactForm() {
         const form = $("[data-contact-form]");
         const status = $("[data-form-status]");
+
+        // Sans Formspree ni e-mail, le formulaire n'a nulle part où envoyer : on renvoie vers LinkedIn
+        if (!D.profil.formspreeEndpoint && !D.profil.email) {
+            form.outerHTML = `<div class="contact-alt">
+                <p>Le plus simple pour me joindre : un message sur LinkedIn.</p>
+                <a class="btn btn-primary" href="${D.profil.linkedin}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> M'écrire sur LinkedIn</a>
+            </div>`;
+            return;
+        }
         const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
         form.addEventListener("submit", async e => {
             e.preventDefault();
@@ -555,6 +601,7 @@
     renderRibbon();
     renderHero();
     renderRealisations();
+    renderRack();
     renderMatrix();
     renderExperiences();
     renderSkills();
