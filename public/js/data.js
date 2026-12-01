@@ -907,15 +907,15 @@ const PORTFOLIO_DATA = {
         formation: [
             {
                 periode: "2024 – 2026",
-                diplome: "BTS Services Informatiques aux Organisations (SIO) — Option SISR",
+                diplome: "BTS Services Informatiques aux Organisations (SIO) — Option A : Solutions d'Infrastructure, Systèmes et Réseaux (SISR)",
                 etablissement: "École Supérieure d'Informatique INGETIS — Paris 5e (62 bis rue Gay-Lussac)",
                 details: "Formation en alternance (rythme 2 jours école / 3 jours entreprise). Administration des systèmes et des réseaux, virtualisation, cybersécurité des services informatiques et gestion de projet."
             },
             {
                 periode: "2020 – 2023",
-                diplome: "Baccalauréat professionnel Systèmes Numériques (SN) — Option RISC, mention Assez bien",
+                diplome: "Baccalauréat professionnel Systèmes Numériques (SN) — Option C : Réseaux Informatiques et Systèmes Communicants (RISC) — Mention Assez bien",
                 etablissement: "Lycée Louis Armand — Nogent-sur-Marne (94)",
-                details: "Option Réseaux Informatiques et Systèmes Communicants : installation et maintenance de postes et de réseaux, câblage, configuration d'équipements réseau et assistance aux utilisateurs."
+                details: "Installation et maintenance de postes et de réseaux, câblage, configuration d'équipements réseau et assistance aux utilisateurs."
             }
         ],
         experiencesResume: [
@@ -937,7 +937,6 @@ const PORTFOLIO_DATA = {
                 points: [
                     "Support technique B2B auprès de clients professionnels (retail, transport & logistique, santé) : prise en charge des demandes par téléphone et e-mail.",
                     "Préparation, configuration et déploiement de flottes de terminaux mobiles : PDA durcis, tablettes, smartphones et imprimantes mobiles.",
-                    "Diagnostic et résolution d'incidents de premier niveau sur les terminaux et les applications mobiles métier (traçabilité, scan de codes-barres), escalade si nécessaire.",
                     "Suivi des tickets, gestion des retours en maintenance (SAV) et rédaction de procédures."
                 ]
             }
