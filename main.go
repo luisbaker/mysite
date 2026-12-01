@@ -37,6 +37,15 @@ func forceHTTPS(next http.Handler) http.Handler {
 	})
 }
 
+// noIndex tells every search engine not to index any response (pages, PDF, images):
+// the portfolio is private and must not appear on Google, Bing, etc.
+func noIndex(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet, noimageindex")
+		next.ServeHTTP(w, r)
+	})
+}
+
 // staticHandler serves public/ without directory listings.
 func staticHandler() http.Handler {
 	sub, err := fs.Sub(publicFS, "public")
@@ -78,7 +87,7 @@ func main() {
 
 	srv := &http.Server{
 		Addr:              ":" + port,
-		Handler:           forceHTTPS(mux),
+		Handler:           forceHTTPS(noIndex(mux)),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       30 * time.Second,
 		WriteTimeout:      60 * time.Second,

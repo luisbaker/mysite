@@ -22,8 +22,7 @@ mysite/
 │   ├── docs/
 │   │   ├── tableau-de-synthese-e5.pdf         # Tableau de synthèse officiel en PDF téléchargeable
 │   │   └── tableau-de-synthese-e5.png         # Aperçu haute définition du tableau officiel
-│   ├── robots.txt                           # Directives d'indexation
-│   └── sitemap.xml                          # Plan du site SEO
+│   └── robots.txt                           # Anti-indexation : tous les robots bloqués
 ├── main.go                                  # Serveur Go (site public, /health, HTTPS forcé + HSTS)
 ├── go.mod                                   # Module Go (aucune dépendance externe)
 ├── Dockerfile                               # Build Koyeb : binaire statique dans une image distroless
@@ -75,6 +74,18 @@ go run .
 Puis ouvrez `http://localhost:3000`.
 
 Sur Koyeb, le service est construit à partir du `Dockerfile` (builder **Dockerfile**, sans commande de build personnalisée). Le serveur écoute sur `$PORT` (8000 par défaut dans l'image) et redirige automatiquement tout accès HTTP vers HTTPS.
+
+---
+
+## Le site n'est pas indexé (Google, Bing…)
+
+Le portfolio est privé : il ne doit apparaître dans aucun moteur de recherche.
+
+- `public/robots.txt` : `Disallow: /` pour **tous** les robots (Google, Bing, DuckDuckGo, Qwant…, robots d'IA et d'archivage) ;
+- `public/index.html` : `<meta name="robots" content="noindex, nofollow, …">` ;
+- `main.go` : en-tête HTTP `X-Robots-Tag: noindex` sur **toutes** les réponses (y compris PDF et images).
+
+Pour vérifier, cherchez `site:votre-domaine` sur Google et Bing. Si le site apparaît, demandez son retrait dans [Google Search Console](https://search.google.com/search-console) → **Suppressions** et dans [Bing Webmaster Tools](https://www.bing.com/webmasters) → **Outils de suppression de contenu** (le blocage robots.txt empêche Google de relire le `noindex`, le retrait manuel est donc nécessaire).
 
 ---
 
