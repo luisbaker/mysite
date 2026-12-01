@@ -910,6 +910,12 @@ const PORTFOLIO_DATA = {
                 diplome: "BTS Services Informatiques aux Organisations (SIO) — Option SISR",
                 etablissement: "École Supérieure d'Informatique INGETIS — Paris 5e (62 bis rue Gay-Lussac)",
                 details: "Formation en alternance (rythme 2 jours école / 3 jours entreprise). Administration des systèmes et des réseaux, virtualisation, cybersécurité des services informatiques et gestion de projet."
+            },
+            {
+                periode: "2020 – 2023",
+                diplome: "Baccalauréat professionnel Systèmes Numériques (SN) — Option RISC, mention Assez bien",
+                etablissement: "", // À compléter : nom et ville du lycée
+                details: "Option Réseaux Informatiques et Systèmes Communicants : installation et maintenance de postes et de réseaux, câblage, configuration d'équipements réseau et assistance aux utilisateurs."
             }
         ],
         experiencesResume: [
@@ -922,6 +928,17 @@ const PORTFOLIO_DATA = {
                     "Interconnexion routée L3 à 100 Gb/s inter-sites entre Paris et Montreuil sur liaison fibre optique dédiée.",
                     "Audits Wi-Fi sur site par sonde, réseaux de coworkings, liens FTTH/FTTO avec secours 4G/5G.",
                     "Support N1/N2, infogérance (Microsoft 365, Jamf, Synology) et sûreté IP (caméras, 2N, Ajax)."
+                ]
+            },
+            {
+                periode: "2021 – 2023",
+                poste: "Stagiaire Technicien Support Informatique (3 stages de 3 mois : 2021, 2022 et 2023)",
+                entreprise: "Rayonnance",
+                points: [
+                    "Support technique B2B auprès des clients professionnels : prise en charge des demandes par téléphone et e-mail.",
+                    "Diagnostic et résolution d'incidents matériels et logiciels de premier niveau, escalade si nécessaire.",
+                    "Préparation, configuration et installation de postes de travail et de terminaux.",
+                    "Suivi des tickets et rédaction de procédures pour la base de connaissances."
                 ]
             }
         ],

@@ -276,7 +276,7 @@
             </header>
             <p>${c.accroche}</p>
             <h4>Formation</h4>
-            ${c.formation.map(f => `<div class="cv-item"><p class="cv-when">${f.periode}</p><div><p><strong>${f.diplome}</strong></p><p>${f.etablissement}</p><p>${f.details}</p></div></div>`).join("")}
+            ${c.formation.map(f => `<div class="cv-item"><p class="cv-when">${f.periode}</p><div><p><strong>${f.diplome}</strong></p>${f.etablissement ? `<p>${f.etablissement}</p>` : ""}<p>${f.details}</p></div></div>`).join("")}
             <h4>Expérience</h4>
             ${c.experiencesResume.map(e => `<div class="cv-item"><p class="cv-when">${e.periode}</p><div><p><strong>${e.poste}</strong>, ${e.entreprise}</p>${list(e.points)}</div></div>`).join("")}
             <h4>Projets personnels</h4>
