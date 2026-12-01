@@ -914,7 +914,7 @@ const PORTFOLIO_DATA = {
             {
                 periode: "2020 – 2023",
                 diplome: "Baccalauréat professionnel Systèmes Numériques (SN) — Option RISC, mention Assez bien",
-                etablissement: "", // À compléter : nom et ville du lycée
+                etablissement: "Lycée Louis Armand — Nogent-sur-Marne (94)",
                 details: "Option Réseaux Informatiques et Systèmes Communicants : installation et maintenance de postes et de réseaux, câblage, configuration d'équipements réseau et assistance aux utilisateurs."
             }
         ],
@@ -935,10 +935,10 @@ const PORTFOLIO_DATA = {
                 poste: "Stagiaire Technicien Support Informatique (3 stages de 3 mois : 2021, 2022 et 2023)",
                 entreprise: "Rayonnance",
                 points: [
-                    "Support technique B2B auprès des clients professionnels : prise en charge des demandes par téléphone et e-mail.",
-                    "Diagnostic et résolution d'incidents matériels et logiciels de premier niveau, escalade si nécessaire.",
-                    "Préparation, configuration et installation de postes de travail et de terminaux.",
-                    "Suivi des tickets et rédaction de procédures pour la base de connaissances."
+                    "Support technique B2B auprès de clients professionnels (retail, transport & logistique, santé) : prise en charge des demandes par téléphone et e-mail.",
+                    "Préparation, configuration et déploiement de flottes de terminaux mobiles : PDA durcis, tablettes, smartphones et imprimantes mobiles.",
+                    "Diagnostic et résolution d'incidents de premier niveau sur les terminaux et les applications mobiles métier (traçabilité, scan de codes-barres), escalade si nécessaire.",
+                    "Suivi des tickets, gestion des retours en maintenance (SAV) et rédaction de procédures."
                 ]
             }
         ],
