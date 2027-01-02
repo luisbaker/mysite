@@ -17,26 +17,17 @@
     const $ = sel => document.querySelector(sel);
     const $$ = sel => Array.from(document.querySelectorAll(sel));
     const list = (items, tag = "ul", cls = "") => `<${tag}${cls ? ` class="${cls}"` : ""}>${items.map(x => `<li>${x}</li>`).join("")}</${tag}>`;
-    const pad = n => String(n).padStart(2, "0");
 
-    // Code couleur normalisé des fibres optiques (TIA-598) : fibre 1 à 12.
-    // Chaque réalisation reçoit la couleur de son « port », dans cet ordre.
-    const FIBRES = [
-        { nom: "bleue", hex: "#1f5fbf" },
-        { nom: "orange", hex: "#e8792b" },
-        { nom: "verte", hex: "#2e8b47" },
-        { nom: "marron", hex: "#8a5a2b" },
-        { nom: "ardoise", hex: "#6c7a86" },
-        { nom: "blanche", hex: "#f4f4f2" },
-        { nom: "rouge", hex: "#c8382f" },
-        { nom: "noire", hex: "#1a1a1a" },
-        { nom: "jaune", hex: "#e3b505" },
-        { nom: "violette", hex: "#7a4fb5" },
-        { nom: "rose", hex: "#e58fb1" },
-        { nom: "aqua", hex: "#33b5b5" }
-    ];
-    const fibre = i => FIBRES[i % FIBRES.length];
-    const swatch = (i, cls = "") => `<span class="swatch ${cls}" style="--fibre:${fibre(i).hex}" aria-hidden="true"></span>`;
+    // Deux lignes, comme sur un plan de métro : E (en entreprise) et P (projets personnels).
+    const LIGNES = {
+        alternance: { code: "E", nom: "En entreprise", cls: "ligne-e" },
+        formation: { code: "P", nom: "Projets personnels", cls: "ligne-p" }
+    };
+    const ligne = r => LIGNES[r.categorie] || LIGNES.formation;
+    const parLigne = () => Object.entries(LIGNES)
+        .map(([cat, l]) => ({ cat, l, stations: D.realisations.filter(r => r.categorie === cat) }))
+        .filter(g => g.stations.length);
+    const disque = l => `<span class="disque ${l.cls}" aria-hidden="true">${l.code}</span>`;
 
     // Libellés des catégories de compétences techniques
     const CATEGORIES = {
@@ -46,9 +37,6 @@
         securite: "Sécurité",
         code: "Scripts et développement"
     };
-
-    // Font Awesome 6 : normalise les anciennes classes "fas fa-..." / "fab fa-..."
-    const fa = cls => (cls || "fa-solid fa-circle").replace(/^fas /, "fa-solid ").replace(/^fab /, "fa-brands ");
 
     /** Retrouve l'intitulé d'une compétence du référentiel à partir de son code (ex. "B1.4"). */
     function competence(code) {
@@ -68,18 +56,11 @@
 
     const tags = items => `<ul class="tags">${items.map(t => `<li>${t}</li>`).join("")}</ul>`;
 
-    /** Niveau de 0 à 100 converti en barres de signal (1 à 5), comme sur un téléphone. */
-    function signal(niveau) {
-        const bars = niveau >= 90 ? 5 : niveau >= 80 ? 4 : niveau >= 70 ? 3 : niveau >= 60 ? 2 : 1;
-        return `<span class="signal" role="img" aria-label="Niveau ${bars} sur 5">${[1, 2, 3, 4, 5]
-            .map(b => `<span class="${b <= bars ? "on" : ""}"></span>`).join("")}</span>`;
-    }
-
-    /* ---------- Ruban des couleurs de fibres ---------- */
-    function renderRibbon() {
-        $$("[data-ribbon]").forEach(el => {
-            el.innerHTML = FIBRES.map(f => `<span style="--fibre:${f.hex}"></span>`).join("");
-        });
+    /** Niveau de 0 à 100 converti en stations desservies (1 à 5). */
+    function niveau(n) {
+        const s = n >= 90 ? 5 : n >= 80 ? 4 : n >= 70 ? 3 : n >= 60 ? 2 : 1;
+        return `<span class="niveau" role="img" aria-label="Niveau ${s} sur 5">${[1, 2, 3, 4, 5]
+            .map(b => `<span class="${b <= s ? "on" : ""}"></span>`).join("")}</span>`;
     }
 
     /* ---------- Accueil ---------- */
@@ -87,50 +68,56 @@
         $("[data-accroche]").textContent = D.profil.accroche;
 
         const nbEntreprise = D.realisations.filter(r => r.categorie === "alternance").length;
-        $("[data-spec]").innerHTML = [
+        $("[data-spec]").textContent = [
             `${D.realisations.length} réalisations`,
             `${nbEntreprise} en entreprise`,
             "2 ans d'alternance",
             "liaison max. 100 Gb/s"
-        ].map(s => `<span>${s}</span>`).join("");
+        ].join(" · ");
 
-        // Panneau de supervision : un port par réalisation
-        $("[data-noc]").innerHTML = D.realisations.map((r, i) => `
-            <li>
-                <button type="button" class="noc-row" data-open="${r.id}">
-                    <span class="noc-port">P${pad(i + 1)}</span>
-                    ${swatch(i)}
-                    <span class="noc-name">${r.nomCourt || r.titre}</span>
-                    <span class="noc-up">UP</span>
-                    <span class="visually-hidden">, fibre ${fibre(i).nom}, ouvrir la fiche</span>
-                </button>
-            </li>`).join("");
-        $("[data-noc-count]").textContent = `${D.realisations.length}/${D.realisations.length} UP`;
+        // Plan du réseau : stations réparties entre 20 % et 70 % de la largeur, puis correspondance
+        $("[data-plan]").innerHTML = `
+            <svg class="plan-trace" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <path class="ligne-e" d="M140 50H790L840 100"/>
+                <path class="ligne-p" d="M140 150H790L840 100"/>
+            </svg>
+            ${parLigne().map(({ l, stations }) => `
+            <div class="plan-ligne ${l.cls}">
+                <p class="plan-nom">${disque(l)} ${l.nom}</p>
+                <ol>${stations.map((r, i) => `
+                    <li style="--x:${20 + i * 50 / Math.max(stations.length - 1, 1)}%">
+                        <button type="button" class="arret" data-open="${r.id}">
+                            <span class="arret-point" aria-hidden="true"></span>
+                            <span class="arret-nom">${r.nomCourt || r.titre}</span>
+                            <span class="visually-hidden">, ouvrir la fiche</span>
+                        </button>
+                    </li>`).join("")}</ol>
+            </div>`).join("")}
+            <a class="plan-correspondance" href="#synthese">
+                <span class="capsule" aria-hidden="true"></span>
+                <span class="arret-nom">Tableau de synthèse E5</span>
+            </a>`;
     }
 
-    /* ---------- Réalisations (liste de brassage) ---------- */
+    /* ---------- Réalisations (stations des deux lignes) ---------- */
     function renderRealisations() {
-        $("[data-realisations]").innerHTML = D.realisations.map((r, i) => `
-            <li class="patch-row" data-cat="${r.categorie}" id="${r.id}">
-                <div class="patch-port">
-                    <span class="patch-num mono">P${pad(i + 1)}</span>
-                    ${swatch(i, "swatch-lg")}
-                    <span class="patch-fibre mono">fibre ${fibre(i).nom}</span>
-                </div>
-                <div class="patch-body">
-                    <p class="patch-meta">
-                        <span class="type ${r.categorie === "alternance" ? "type-pro" : "type-perso"}">${r.categorie === "alternance" ? "En entreprise" : "Projet personnel"}</span>
-                        <span>${r.periode}</span><span>${r.lieu}</span>
-                    </p>
-                    <h3><button type="button" class="patch-title" data-open="${r.id}">${r.titre}</button></h3>
-                    <p class="patch-resume">${r.resume}</p>
-                    ${tags(r.technologies)}
-                </div>
-                <div class="patch-side">
-                    ${codes(r.competencesValidees)}
-                    <button type="button" class="btn btn-small btn-ghost" data-open="${r.id}" tabindex="-1" aria-hidden="true">Lire la fiche <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-            </li>`).join("");
+        $("[data-realisations]").innerHTML = parLigne().map(({ cat, l, stations }) => `
+            <section class="ligne ${l.cls}" data-cat="${cat}">
+                <h3 class="ligne-nom">${disque(l)} ${l.nom}</h3>
+                <ol class="stations">${stations.map(r => `
+                    <li class="station" id="${r.id}">
+                        <div class="station-corps">
+                            <h4><button type="button" class="station-titre" data-open="${r.id}">${r.titre}</button></h4>
+                            <p class="station-meta">${r.periode} · ${r.lieu}</p>
+                            <p class="station-resume">${r.resume}</p>
+                            ${tags(r.technologies)}
+                        </div>
+                        <div class="station-cote">
+                            <p class="station-codes-titre">Compétences validées</p>
+                            ${codes(r.competencesValidees)}
+                        </div>
+                    </li>`).join("")}</ol>
+            </section>`).join("");
 
         // Filtres « Toutes / En entreprise / Projets personnels »
         $$("[data-real-filters] [data-filter]").forEach(btn => btn.addEventListener("click", () => {
@@ -139,54 +126,31 @@
                 b.classList.toggle("is-active", b === btn);
                 b.setAttribute("aria-pressed", String(b === btn));
             });
-            $$("[data-realisations] .patch-row").forEach(row => {
-                row.hidden = !(f === "all" || row.dataset.cat === f);
-            });
+            $$("[data-realisations] .ligne").forEach(s => { s.hidden = !(f === "all" || s.dataset.cat === f); });
         }));
     }
 
-    /* ---------- Labo perso : les projets personnels montés dans une baie ---------- */
-    function renderRack() {
-        // Hauteur en unités de baie (U) : le serveur Proxmox occupe 2U, le reste 1U
-        const HAUTEUR = { "real-proxmox": 2 };
-        let u = 1;
-        const units = D.realisations
-            .map((r, i) => ({ r, i }))
-            .filter(({ r }) => r.categorie === "formation")
-            .map(({ r, i }) => {
-                const h = HAUTEUR[r.id] || 1;
-                const pos = h > 1 ? `U${pad(u)}-${pad(u + h - 1)}` : `U${pad(u)}`;
-                u += h;
-                const liens = [r.liens.siteExterne, r.liens.siteSecondaire, r.liens.github].filter(Boolean)
-                    .map(l => `<a href="${l}" target="_blank" rel="noopener">${l.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>`).join("");
-                return `
-                <div class="rack-unit" style="--u:${h}">
-                    <span class="rack-ear mono" aria-hidden="true">${pos}</span>
-                    <div class="rack-face">
-                        <div class="rack-id">
-                            <p class="rack-name">${r.nomCourt || r.titre}</p>
-                            <p class="rack-sub mono">${r.sousTitre}</p>
-                        </div>
-                        <div class="rack-io">
-                            <span class="rack-leds" aria-hidden="true"><span class="led"></span><span class="led led-act"></span></span>
-                            ${liens ? `<span class="rack-links">${liens}</span>` : ""}
-                            <button type="button" class="rack-open" data-open="${r.id}">Fiche <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-                        </div>
+    /* ---------- Labo perso : un panneau de direction par projet ---------- */
+    function renderLabo() {
+        $("[data-labo]").innerHTML = D.realisations.filter(r => r.categorie === "formation").map(r => {
+            const liens = [r.liens.siteExterne, r.liens.siteSecondaire, r.liens.github].filter(Boolean)
+                .map(l => `<a href="${l}" target="_blank" rel="noopener">${l.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>`).join("");
+            return `
+                <li class="sortie">
+                    <div>
+                        <h3>${r.nomCourt || r.titre}</h3>
+                        <p>${r.sousTitre}</p>
                     </div>
-                    <span class="rack-ear rack-ear-r" aria-hidden="true"></span>
-                </div>`;
-            }).join("");
-        $("[data-rack]").innerHTML = `
-            <div class="rack-top mono"><span>Baie 19" · labo perso</span><span>${u - 1}U occupés</span></div>
-            ${units}
-            <div class="rack-unit rack-blank" style="--u:1"><span class="rack-ear mono" aria-hidden="true">U${pad(u)}</span><div class="rack-face"><p class="mono">Emplacement libre · prochain projet</p></div><span class="rack-ear rack-ear-r" aria-hidden="true"></span></div>`;
+                    <div class="sortie-liens">${liens}</div>
+                    <button type="button" class="btn btn-contour" data-open="${r.id}">Lire la fiche<span class="visually-hidden"> : ${r.nomCourt || r.titre}</span></button>
+                </li>`;
+        }).join("");
     }
 
     /* ---------- Fiche détaillée (modale) ---------- */
     function openFiche(id) {
-        const i = D.realisations.findIndex(r => r.id === id);
-        if (i < 0) return;
-        const r = D.realisations[i];
+        const r = D.realisations.find(x => x.id === id);
+        if (!r) return;
         const etapes = r.etapes.map(e => e.replace(/^\s*\d+\.\s*/, ""));
         const captures = r.captures || [];
         const figures = captures.filter(c => c.image).map(c =>
@@ -201,12 +165,26 @@
         if (r.liens.siteSecondaire) docs.push(`<li><a href="${r.liens.siteSecondaire}" target="_blank" rel="noopener">${r.liens.siteSecondaire.replace(/^https?:\/\//, "")}</a></li>`);
         if (r.liens.github) docs.push(`<li><a href="${r.liens.github}" target="_blank" rel="noopener">Dépôt GitHub</a></li>`);
 
+        // Les autres stations de la même ligne, pour passer d'une fiche à l'autre
+        const l = ligne(r);
+        const voisines = D.realisations.filter(x => x.categorie === r.categorie);
+        const suivante = voisines[voisines.indexOf(r) + 1];
+        const parcours = `
+            <nav class="parcours ${l.cls}" aria-label="Stations de la ligne ${l.code}">
+                <ol>${voisines.map(x => `
+                    <li><button type="button" class="arret" data-open="${x.id}"${x === r ? ' aria-current="true"' : ""}>
+                        <span class="arret-point" aria-hidden="true"></span>
+                        <span class="arret-nom">${x.nomCourt || x.titre}</span>
+                    </button></li>`).join("")}</ol>
+            </nav>`;
+
         $("[data-fiche-body]").innerHTML = `
-            <header class="fiche-head" style="--fibre:${fibre(i).hex}">
-                <p class="fiche-port mono">${swatch(i)} Port P${pad(i + 1)} · fibre ${fibre(i).nom}</p>
-                <h2 id="fiche-title">${r.titre}</h2>
+            <header class="fiche-head">
+                <p class="fiche-ligne">${disque(l)} ${l.nom}</p>
+                <h2 id="fiche-title" tabindex="-1">${r.titre}</h2>
                 <p class="fiche-sub">${r.categorieLabel} · ${r.periode} · ${r.lieu}</p>
                 ${tags(r.technologies)}
+                ${parcours}
             </header>
             <div class="fiche-grid">
                 <div class="fiche-main">
@@ -232,12 +210,20 @@
                     <section><h3>Environnement technique</h3>${list(r.environnementTechnique, "ul", "dash-list")}</section>
                     ${docs.length ? `<section><h3>Documents</h3><ul class="dash-list">${docs.join("")}</ul></section>` : ""}
                 </aside>
-            </div>`;
+            </div>
+            <footer class="fiche-fin no-print"><button type="button" class="btn" data-imprimer-fiche><i class="fa-solid fa-print" aria-hidden="true"></i> Imprimer la fiche</button>${suivante
+                ? `<button type="button" class="btn" data-open="${suivante.id}">Station suivante : ${suivante.nomCourt || suivante.titre}</button>`
+                : `<a class="btn" href="#synthese" data-fermer>Terminus : voir le tableau de synthèse</a>`}</footer>`;
 
         const dialog = $("[data-fiche]");
-        if (typeof dialog.showModal === "function") dialog.showModal();
-        else dialog.setAttribute("open", "");
+        const dejaOuverte = dialog.open;
+        if (!dejaOuverte) {
+            if (typeof dialog.showModal === "function") dialog.showModal();
+            else dialog.setAttribute("open", "");
+        }
         dialog.querySelector(".modal-inner").scrollTop = 0;
+        // D'une fiche à l'autre, le bouton cliqué disparaît : le focus va au nouveau titre
+        if (dejaOuverte) $("#fiche-title").focus({ preventScroll: true });
     }
 
     /* ---------- Tableau de synthèse ---------- */
@@ -247,20 +233,20 @@
             `<th scope="col" class="col-code"><abbr title="${c.intitule}">${c.id}</abbr><span class="col-name">${c.nomCourt || ""}</span></th>`).join("")}</tr></thead>`;
         let groupe = "";
         const body = D.tableauSynthese.map(row => {
-            const idx = D.realisations.findIndex(r => r.id === row.realisationId);
-            const title = idx >= 0
-                ? `<button type="button" class="row-link" data-open="${row.realisationId}">${swatch(idx)}${row.titre}</button>`
+            const real = D.realisations.find(r => r.id === row.realisationId);
+            const title = real
+                ? `<button type="button" class="row-link" data-open="${row.realisationId}">${row.titre}</button>`
                 : row.realisationId === "section-veille"
                     ? `<a class="row-link" href="#veille">${row.titre}</a>`
                     : `<span class="row-plain">${row.titre}</span>`;
             const entete = row.categorie !== groupe
-                ? `<tr class="group-row"><th colspan="${cols.length + 2}" scope="rowgroup">${(groupe = row.categorie)}</th></tr>`
+                ? `<tr class="group-row"><th colspan="${cols.length + 2}" scope="rowgroup"><span>${(groupe = row.categorie)}</span></th></tr>`
                 : "";
             return `${entete}<tr>
                 <th scope="row">${title}<span class="row-meta">${row.lieu}</span></th>
                 <td class="nowrap">${row.periode}</td>
                 ${cols.map(c => row.competences.includes(c.id)
-                    ? `<td class="mark"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span class="visually-hidden">${c.id} mobilisée</span></td>`
+                    ? `<td class="mark"><i class="point" aria-hidden="true"></i><span class="visually-hidden">${c.id} mobilisée</span></td>`
                     : `<td class="mark empty"></td>`).join("")}
             </tr>`;
         }).join("");
@@ -268,11 +254,27 @@
         $("[data-legend]").innerHTML = cols.map(c => `<div><dt>${c.id}</dt><dd>${c.intitule}</dd></div>`).join("");
     }
 
+    /** Épreuve E6 : réalisations croisées avec les compétences du bloc 2, d'après leurs fiches. */
+    function renderMatrixE6() {
+        const cols = D.referentiel.bloc2.competences;
+        const lignes = D.realisations.filter(r => cols.some(c => r.competencesValidees.includes(c.id)));
+        $("[data-matrix-e6]").innerHTML = `
+            <caption class="visually-hidden">Réalisations et compétences du bloc 2</caption>
+            <thead><tr><th scope="col">Réalisation</th>${cols.map(c =>
+                `<th scope="col" class="col-code"><abbr title="${c.intitule}">${c.id}</abbr><span class="col-name">${c.intitule}</span></th>`).join("")}</tr></thead>
+            <tbody>${lignes.map(r => `<tr>
+                <th scope="row"><button type="button" class="row-link" data-open="${r.id}">${r.titre}</button><span class="row-meta">${ligne(r).nom}</span></th>
+                ${cols.map(c => r.competencesValidees.includes(c.id)
+                    ? `<td class="mark"><i class="point" aria-hidden="true"></i><span class="visually-hidden">${c.id} mobilisée</span></td>`
+                    : `<td class="mark empty"></td>`).join("")}
+            </tr>`).join("")}</tbody>`;
+    }
+
     /* ---------- Alternance ---------- */
     function renderExperiences() {
         $("[data-experiences]").innerHTML = D.experiences.map(e => `
             <li class="timeline-item">
-                <p class="timeline-date mono">${e.periode}</p>
+                <p class="timeline-date">${e.periode}</p>
                 <div class="timeline-body">
                     <h3>${e.poste}</h3>
                     <p class="timeline-org"><a href="${e.siteWeb}" target="_blank" rel="noopener">${e.entreprise}</a> · ${e.lieu} · ${e.type}</p>
@@ -295,12 +297,11 @@
                 <h3>${CATEGORIES[cat] || cat}</h3>
                 <ul class="skill-list">${D.competencesTechniques.filter(s => s.categorie === cat).map(s => `
                     <li class="skill">
-                        <i class="${fa(s.icone)} skill-icon" aria-hidden="true"></i>
                         <div class="skill-text">
                             <p class="skill-name">${s.nom}</p>
                             <p class="skill-detail">${s.detail}</p>
                         </div>
-                        ${typeof s.niveau === "number" ? signal(s.niveau) : ""}
+                        ${typeof s.niveau === "number" ? niveau(s.niveau) : ""}
                     </li>`).join("")}</ul>
             </section>`).join("");
 
@@ -319,32 +320,32 @@
         const v = D.veille;
         $("[data-veille]").innerHTML = `
             <header class="section-head">
-                <p class="label">Veille technologique</p>
-                <h2>${v.sujet}</h2>
+                <h2>Veille technologique</h2>
+                <p class="section-lede">${v.sujet}</p>
             </header>
 
             <div class="question">
-                <p class="label">Problématique</p>
+                <h3>Problématique</h3>
                 <p class="question-text">${v.problematique}</p>
                 <p class="question-why">${v.justification}</p>
             </div>
 
             <h3 class="sub-title">Ce qu'il faut retenir</h3>
             <dl class="key-grid">${v.pointsCles.map(p => `
-                <div><dt><i class="${fa(p.icone || "fas fa-lightbulb")}" aria-hidden="true"></i> ${p.titre}</dt><dd>${p.texte}</dd></div>`).join("")}</dl>
+                <div><dt>${p.titre}</dt><dd>${p.texte}</dd></div>`).join("")}</dl>
 
             <h3 class="sub-title">Sources et outils</h3>
             <ul class="source-list">${v.methodologie.map(m => `
                 <li>
                     <p class="source-name">${m.lien ? `<a href="${m.lien}" target="_blank" rel="noopener">${m.outil}</a>` : m.outil}</p>
-                    <p class="source-type mono">${m.type}</p>
+                    <p class="source-type">${m.type}</p>
                     <p class="source-desc">${m.description}</p>
                 </li>`).join("")}</ul>
 
             <h3 class="sub-title">Journal de veille</h3>
             <ol class="log">${v.articles.map(a => `
                 <li class="log-entry">
-                    <p class="log-date mono">${a.date}</p>
+                    <p class="log-date">${a.date}</p>
                     <div class="log-body">
                         <p class="log-source">${a.source}${a.categorie ? ` · ${a.categorie}` : ""}</p>
                         <h4>${a.url ? `<a href="${a.url}" target="_blank" rel="noopener">${a.titre}</a>` : a.titre}</h4>
@@ -369,14 +370,14 @@
                 <p class="option-code">${o.code}${o.estMonOption ? ` <span class="mine">Mon option</span>` : ""}</p>
                 <p class="option-name">${o.nom}</p>
                 <p>${o.description}</p>
-                ${o.debouches ? `<p class="label">Débouchés</p>${tags(o.debouches)}` : ""}
+                ${o.debouches ? `<p class="option-debouches">Débouchés</p>${tags(o.debouches)}` : ""}
             </article>`).join("");
 
         const ref = D.referentiel;
         $("[data-blocs]").innerHTML = [ref.bloc1, ref.bloc2, ref.bloc3].filter(Boolean).map((bl, i) => `
             <details class="bloc"${i === 0 ? " open" : ""}>
                 <summary>
-                    <span class="bloc-code mono">${bl.code}</span>
+                    <span class="bloc-code">${bl.code}</span>
                     <span class="bloc-title">${bl.titre}${bl.sousTitre ? `<small>${bl.sousTitre}</small>` : ""}</span>
                     <i class="fa-solid fa-chevron-down bloc-chevron" aria-hidden="true"></i>
                 </summary>
@@ -386,11 +387,13 @@
 
         $("[data-exams]").innerHTML = b.epreuves.map(e => `
             <article class="exam">
-                <p class="exam-code">${e.code.replace("Épreuve ", "")} <span class="mono">${e.coefficient}</span></p>
+                <p class="exam-code">${e.code.replace("Épreuve ", "")} <span>${e.coefficient}</span></p>
                 <h4>${e.intitule}</h4>
                 <p class="exam-meta">${e.modalite}</p>
                 <p class="exam-meta">${e.blocLie}</p>
-                ${e.description ? `<p>${e.description}</p>` : ""}
+                ${e.description ? `<p class="exam-texte">${e.description}</p>` : ""}
+                ${e.attendus ? `<div class="attendus"><h5>Ce que le jury attend, et où le trouver</h5><ul>${e.attendus.map(a =>
+                    `<li>${a.texte} : <a href="#${a.ancre}">${a.lien}</a></li>`).join("")}</ul></div>` : ""}
             </article>`).join("");
     }
 
@@ -403,7 +406,6 @@
             <div><dt>${c.titre}</dt><dd>${c.texte}</dd></div>`).join("");
         $("[data-qualites]").innerHTML = (a.qualites || []).map(q => `
             <li>
-                <i class="${fa(q.icone)}" aria-hidden="true"></i>
                 <h4>${q.titre}</h4>
                 <p>${q.description}</p>
             </li>`).join("");
@@ -429,7 +431,7 @@
                     <h4>Expérience</h4>
                     ${c.experiencesResume.map(e => `
                         <div class="cv-item">
-                            <p class="cv-when mono">${e.periode}</p>
+                            <p class="cv-when">${e.periode}</p>
                             <p class="cv-what">${e.poste}</p>
                             <p class="cv-where">${e.entreprise}</p>
                             ${list(e.points)}
@@ -439,7 +441,7 @@
                     <h4>Formation</h4>
                     ${c.formation.map(f => `
                         <div class="cv-item">
-                            <p class="cv-when mono">${f.periode}</p>
+                            <p class="cv-when">${f.periode}</p>
                             <p class="cv-what">${f.diplome}</p>
                             ${f.etablissement ? `<p class="cv-where">${f.etablissement}</p>` : ""}
                             <p>${f.details}</p>
@@ -480,7 +482,7 @@
         if (!D.profil.formspreeEndpoint && !D.profil.email) {
             form.outerHTML = `<div class="contact-alt">
                 <p>Le plus simple pour me joindre : un message sur LinkedIn.</p>
-                <a class="btn btn-primary" href="${D.profil.linkedin}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> M'écrire sur LinkedIn</a>
+                <a class="btn btn-clair" href="${D.profil.linkedin}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> M'écrire sur LinkedIn</a>
             </div>`;
             return;
         }
@@ -571,7 +573,7 @@
         const update = () => {
             const dark = root.getAttribute("data-theme") === "dark";
             btn.setAttribute("aria-label", dark ? "Passer en mode clair" : "Passer en mode sombre");
-            document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#121619" : "#eef1f3");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#0f1a63" : "#16258a");
         };
         btn.addEventListener("click", () => {
             const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -587,8 +589,15 @@
         document.addEventListener("click", e => {
             const btn = e.target.closest("[data-open]");
             if (btn) { openFiche(btn.dataset.open); return; }
+            if (e.target.closest("[data-imprimer-fiche]")) {
+                document.body.classList.add("imprime-fiche");
+                window.addEventListener("afterprint", () => document.body.classList.remove("imprime-fiche"), { once: true });
+                window.print();
+                return;
+            }
+            if (e.target.closest("[data-fermer]")) { $("[data-fiche]").close(); return; }
             // Clic n'importe où sur une ligne de réalisation (hors liens) : ouvre sa fiche
-            const row = e.target.closest(".patch-row");
+            const row = e.target.closest(".station");
             if (row && !e.target.closest("a, abbr")) openFiche(row.id);
         });
         $$("dialog.modal").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
@@ -598,11 +607,11 @@
         });
     }
 
-    renderRibbon();
     renderHero();
     renderRealisations();
-    renderRack();
+    renderLabo();
     renderMatrix();
+    renderMatrixE6();
     renderExperiences();
     renderSkills();
     renderVeille();

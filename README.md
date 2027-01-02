@@ -15,14 +15,16 @@ mysite/
 ├── public/                                  # Racine du site statique (embarquée dans le binaire Go)
 │   ├── index.html                           # Structure HTML5 sémantique et accessible (sans photo ni certifications)
 │   ├── css/
-│   │   └── style.css                        # Feuille de style (dossier technique, responsive, impression du CV)
+│   │   └── style.css                        # Feuille de style (signalétique de métro, responsive, impression du CV)
 │   ├── js/
 │   │   ├── data.js                          # TOUTES les données centralisées (Ingetis, BoucheCousue, réalisations, veille, CV)
 │   │   └── main.js                          # Logique Vanilla JS (rendu dynamique, filtres, modales, thème)
+│   ├── img/                                 # Textures de carreaux (mode clair et mode sombre)
 │   ├── docs/
 │   │   ├── tableau-de-synthese-e5.pdf         # Tableau de synthèse officiel en PDF téléchargeable
 │   │   └── tableau-de-synthese-e5.png         # Aperçu haute définition du tableau officiel
 │   └── robots.txt                           # Anti-indexation : tous les robots bloqués
+├── DESIGN.md                                # Règles visuelles du site (couleurs, typographie, composants)
 ├── main.go                                  # Serveur Go (site public, /health, HTTPS forcé + HSTS)
 ├── go.mod                                   # Module Go (aucune dépendance externe)
 ├── Dockerfile                               # Build Koyeb : binaire statique dans une image distroless
@@ -64,6 +66,8 @@ Aucun lien ne pointe vers un PDF vide : tant qu'un dossier n'est pas fourni, la 
 ---
 
 ## 2. Lancer le site en local ou sur Koyeb (serveur Go)
+
+Le site en ligne, <https://portfolio.bakertelekom.fr>, est servi par Cloudflare Workers (code sur la branche `feat/cloudflare-workers`). Le serveur Go reste utilisable en local ou sur Koyeb.
 
 En local (Go 1.23 ou plus) :
 
