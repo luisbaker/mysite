@@ -25,7 +25,7 @@ PDF = ROOT / "public" / "docs" / "tableau-de-synthese-e5.pdf"
 PNG = ROOT / "public" / "docs" / "tableau-de-synthese-e5.png"
 
 CENTRE = "Ingetis Paris (école supérieure d'informatique, Paris 5e)"
-URL = "https://innovative-auroora-myluis-eaa5996e.koyeb.app"
+URL = "https://portfolio.bakertelekom.fr"
 PERIODE = ""  # format officiel : JJ/MM/AA au JJ/MM/AA
 
 # Colonnes du bloc 1 : C=B1.1 D=B1.2 E=B1.3 F=B1.4 G=B1.5 H=B1.6
@@ -41,7 +41,7 @@ SECTIONS = {
 REALISATIONS = {
     "formation": [
         ("Veille technologique : le Wi-Fi 7 (IEEE 802.11be)", ["B1.6"]),
-        ("Portfolio BTS SIO : serveur Go, HTTPS forcé, déploiement continu sur Koyeb", ["B1.3", "B1.5", "B1.6"]),
+        ("Portfolio BTS SIO : serveur Go, puis Cloudflare Workers, HTTPS forcé", ["B1.3", "B1.5", "B1.6"]),
         ("Miroir public de distributions Linux (mirror.bakertelekom.fr, Debian, rsync)", ["B1.1", "B1.5"]),
         ("Serveur dédié Proxmox VE : virtualisation KVM/LXC, sauvegardes planifiées", ["B1.1", "B1.5"]),
         ("Portugal Towers et CellularFR : cartographie des réseaux mobiles 4G/5G", ["B1.3", "B1.5"]),

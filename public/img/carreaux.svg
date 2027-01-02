@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="104" height="104" viewBox="0 0 104 104">
+  <defs>
+    <g id="c">
+      <path fill="#bcc4d4" d="M0 0h104v52H0z"/>
+      <path fill="#ffffff" d="M1 1h102l-9 9H10z"/>
+      <path fill="#eef1f7" d="M1 1l9 9v32l-9 9z"/>
+      <path fill="#dde3ed" d="M103 1v50l-9-9V10z"/>
+      <path fill="#cfd6e3" d="M1 51l9-9h84l9 9z"/>
+      <path fill="#f5f7fb" d="M10 10h84v32H10z"/>
+    </g>
+  </defs>
+  <use xlink:href="#c" href="#c"/>
+  <use xlink:href="#c" href="#c" x="-52" y="52"/>
+  <use xlink:href="#c" href="#c" x="52" y="52"/>
+</svg>

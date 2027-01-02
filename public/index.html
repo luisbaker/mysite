@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Luis Ferreira, portfolio BTS SIO SISR">
     <meta property="og:description" content="Réalisations en réseau, Wi-Fi et fibre optique, tableau de synthèse E5 et veille technologique.">
-    <meta name="theme-color" content="#eef1f3">
+    <meta name="theme-color" content="#16258a">
 
     <!-- Thème mémorisé appliqué avant l'affichage (clair par défaut) -->
     <script>
@@ -27,9 +27,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Signika:wght@400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="css/style.css?v=7">
+    <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -38,7 +38,6 @@
     <header class="navbar" data-navbar>
         <div class="container nav-inner">
             <a class="brand" href="#accueil" aria-label="Retour en haut, Luis Ferreira">
-                <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-tower-broadcast"></i></span>
                 <span class="brand-text">Luis Ferreira<small>BTS SIO · option SISR</small></span>
             </a>
 
@@ -67,41 +66,35 @@
                 </button>
             </div>
         </div>
-        <!-- Ruban des 12 couleurs de fibres (TIA-598) -->
-        <div class="fiber-ribbon" data-ribbon aria-hidden="true"></div>
     </header>
 
     <main id="contenu">
-        <!-- ===================== Accueil ===================== -->
-        <section id="accueil" class="hero">
-            <div class="container hero-inner">
-                <div class="hero-text">
-                    <p class="label">BTS SIO option SISR · Ingetis Paris · Session 2026</p>
-                    <h1 class="hero-title">Luis Ferreira</h1>
-                    <p class="hero-role">Technicien systèmes et réseaux en alternance. Passionné de télécoms, de la fibre optique aux antennes 4G/5G.</p>
-                    <p class="hero-lede" data-accroche></p>
-
-                    <div class="hero-cta">
-                        <a href="#realisations" class="btn btn-primary">Voir mes réalisations <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                        <a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Tableau de synthèse</a>
-                        <a href="#cv" class="btn btn-ghost">CV</a>
+        <!-- ===================== Accueil : plaque de station et plan du réseau ===================== -->
+        <section id="accueil" class="quai">
+            <div class="container">
+                <div class="plaque">
+                    <div class="plaque-haut">
+                        <div>
+                            <h1>Luis Ferreira</h1>
+                            <p class="plaque-role">Technicien systèmes et réseaux en alternance. Passionné de télécoms, de la fibre optique aux antennes 4G/5G.</p>
+                        </div>
+                        <div class="plaque-intro">
+                            <p data-accroche></p>
+                            <div class="actions">
+                                <a href="#realisations" class="btn btn-clair">Voir mes réalisations</a>
+                                <a href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener" class="btn btn-contour"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Tableau de synthèse</a>
+                                <a href="#cv" class="btn btn-contour">CV</a>
+                            </div>
+                        </div>
                     </div>
 
-                    <p class="spec-line mono" data-spec></p>
+                    <!-- Plan : deux lignes, une station par réalisation, correspondance au tableau de synthèse -->
+                    <section class="plan" aria-labelledby="plan-titre">
+                        <h2 id="plan-titre" class="visually-hidden">Plan de mes réalisations</h2>
+                        <div class="plan-reseau" data-plan></div>
+                    </section>
+                    <p class="plaque-pied"><span>BTS SIO option SISR · Ingetis Paris · Session 2026</span><span data-spec></span></p>
                 </div>
-
-                <!-- Panneau de supervision : une réalisation par port, code couleur des fibres -->
-                <section class="noc" aria-labelledby="noc-title">
-                    <header class="noc-head">
-                        <div>
-                            <h2 id="noc-title">Mes réalisations</h2>
-                            <p class="mono">Vue supervision · un port par réalisation</p>
-                        </div>
-                        <span class="noc-state mono"><span class="led" aria-hidden="true"></span> <span data-noc-count></span></span>
-                    </header>
-                    <ol class="noc-links" data-noc></ol>
-                    <p class="noc-foot mono">Ouvrez un port pour lire sa fiche</p>
-                </section>
             </div>
         </section>
 
@@ -109,9 +102,8 @@
         <section id="realisations" class="section">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">Épreuves E5 et E6</p>
                     <h2>Réalisations professionnelles</h2>
-                    <p class="section-lede">Chaque réalisation occupe un port, repéré par sa couleur de fibre. Ouvrez une ligne pour lire sa fiche : contexte, étapes, difficultés, résultats et compétences validées.</p>
+                    <p class="section-lede">Mes fiches pour les épreuves E5 et E6. Chaque réalisation est une station, sur la ligne E (en entreprise) ou la ligne P (projets personnels). Ouvrez-la pour lire sa fiche : contexte, étapes, difficultés, résultats et compétences validées.</p>
                 </header>
 
                 <div class="filters" role="group" aria-label="Filtrer les réalisations" data-real-filters>
@@ -120,7 +112,7 @@
                     <button type="button" class="chip" data-filter="formation" aria-pressed="false">Projets personnels</button>
                 </div>
 
-                <ol class="patch-list" data-realisations></ol>
+                <div class="reseau" data-realisations></div>
 
                 <p class="nda-note">
                     <i class="fa-solid fa-lock" aria-hidden="true"></i>
@@ -129,30 +121,28 @@
             </div>
         </section>
 
-        <!-- ===================== Labo perso (baie) ===================== -->
-        <section id="labo" class="section">
+        <!-- ===================== Labo perso ===================== -->
+        <section id="labo" class="section section-bleue">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">En dehors du BTS</p>
                     <h2>Mon labo perso</h2>
-                    <p class="section-lede">Ce que je fais tourner chez moi, sur mon temps libre : un serveur de virtualisation, un miroir Linux public, des cartes d'antennes 4G/5G et un pilote pour compteur Linky. Chaque équipement de la baie ouvre sa fiche.</p>
+                    <p class="section-lede">Ce que je fais tourner chez moi, en dehors du BTS et sur mon temps libre : un serveur de virtualisation, un miroir Linux public, des cartes d'antennes 4G/5G et un pilote pour compteur Linky.</p>
                 </header>
-                <div class="rack" data-rack></div>
+                <ul class="sorties" data-labo></ul>
             </div>
         </section>
 
         <!-- ===================== Tableau de synthèse ===================== -->
-        <section id="synthese" class="section section-alt">
+        <section id="synthese" class="section section-teinte">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">Épreuve E5</p>
                     <h2>Tableau de synthèse</h2>
-                    <p class="section-lede">Mes réalisations croisées avec les six compétences du bloc 1. Les titres soulignés ouvrent la fiche correspondante.</p>
+                    <p class="section-lede">Le support de l'épreuve E5 : mes réalisations croisées avec les six compétences du bloc 1. Les titres soulignés ouvrent la fiche correspondante.</p>
                 </header>
 
                 <div class="table-card">
                     <div class="table-toolbar">
-                        <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> compétence mobilisée</span>
+                        <span><i class="point" aria-hidden="true"></i> compétence mobilisée</span>
                         <a class="btn btn-small btn-ghost" href="docs/tableau-de-synthese-e5.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Version officielle (PDF)</a>
                     </div>
                     <div class="table-wrap">
@@ -160,6 +150,14 @@
                     </div>
                 </div>
                 <dl class="legend" data-legend></dl>
+
+                <div id="synthese-e6" class="synthese-e6">
+                    <h3 class="sub-title">Épreuve E6 : compétences du bloc 2</h3>
+                    <p class="section-lede">Les réalisations qui mobilisent les compétences propres à l'option SISR.</p>
+                    <div class="table-wrap">
+                        <table class="matrix matrix-e6" data-matrix-e6></table>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -167,19 +165,19 @@
         <section id="alternance" class="section">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">BoucheCousue · Paris 10e</p>
                     <h2>Alternance</h2>
+                    <p class="section-lede">Chez BoucheCousue, à Paris 10e.</p>
                 </header>
                 <ol class="timeline" data-experiences></ol>
             </div>
         </section>
 
         <!-- ===================== Compétences ===================== -->
-        <section id="competences" class="section section-alt">
+        <section id="competences" class="section section-teinte">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">Niveau indiqué en barres de signal</p>
                     <h2>Compétences techniques</h2>
+                    <p class="section-lede">Mon niveau est indiqué en stations, de une à cinq.</p>
                 </header>
                 <div class="filters" role="group" aria-label="Filtrer les compétences" data-skill-filters></div>
                 <div class="skill-groups" data-skills></div>
@@ -192,10 +190,9 @@
         </section>
 
         <!-- ===================== BTS SIO ===================== -->
-        <section id="bts" class="section section-alt">
+        <section id="bts" class="section section-teinte">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">Le diplôme</p>
                     <h2>Le BTS SIO</h2>
                     <p class="section-lede" data-bts-intro></p>
                 </header>
@@ -214,7 +211,6 @@
         <section id="apropos" class="section">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">Parcours</p>
                     <h2>À propos</h2>
                 </header>
 
@@ -234,10 +230,9 @@
         </section>
 
         <!-- ===================== CV ===================== -->
-        <section id="cv" class="section section-alt">
+        <section id="cv" class="section section-teinte">
             <div class="container">
                 <header class="section-head">
-                    <p class="label">Curriculum vitæ</p>
                     <h2>CV</h2>
                 </header>
                 <div class="cv-actions no-print">
@@ -248,13 +243,10 @@
         </section>
 
         <!-- ===================== Contact ===================== -->
-        <section id="contact" class="section">
+        <section id="contact" class="quai quai-fin">
             <div class="container">
-                <header class="section-head">
-                    <p class="label">Me joindre</p>
+                <div class="plaque contact-grid">
                     <h2>Contact</h2>
-                </header>
-                <div class="contact-grid">
                     <dl class="contact-list" data-contact></dl>
                     <form class="contact-form" data-contact-form novalidate>
                         <div class="field">
@@ -270,7 +262,7 @@
                             <textarea id="c-message" name="message" rows="5" required></textarea>
                         </div>
                         <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-                        <button type="submit" class="btn btn-primary">Envoyer le message</button>
+                        <button type="submit" class="btn btn-clair">Envoyer le message</button>
                     </form>
                 </div>
             </div>
@@ -313,7 +305,7 @@
         </div>
     </dialog>
 
-    <script src="js/data.js?v=7"></script>
-    <script src="js/main.js?v=7"></script>
+    <script src="js/data.js?v=11"></script>
+    <script src="js/main.js?v=11"></script>
 </body>
 </html>

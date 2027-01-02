@@ -118,7 +118,14 @@ const PORTFOLIO_DATA = {
                 blocLie: "Bloc 1 (Tronc commun SISR & SLAM)",
                 coefficient: "Coeff. 4",
                 modalite: "Oral appuyé sur le portfolio et le tableau de synthèse",
-                description: "Évalue l'aptitude du candidat à gérer le patrimoine informatique, répondre aux incidents, travailler en mode projet, mettre à disposition des services, développer la présence en ligne et organiser son développement professionnel (veille technologique et identité numérique), à partir des réalisations recensées dans le tableau de synthèse officiel. C'est l'épreuve à laquelle ce portfolio sert de support."
+                description: "Évalue l'aptitude du candidat à gérer le patrimoine informatique, répondre aux incidents, travailler en mode projet, mettre à disposition des services, développer la présence en ligne et organiser son développement professionnel (veille technologique et identité numérique), à partir des réalisations recensées dans le tableau de synthèse officiel. C'est l'épreuve à laquelle ce portfolio sert de support.",
+                // Attendus : circulaire nationale de la session 2026, annexes VI et VII. À relire à chaque session.
+                attendus: [
+                    { texte: "Un portfolio qui décrit les réalisations et précise les compétences de chacune", ancre: "realisations", lien: "Réalisations" },
+                    { texte: "Un tableau de synthèse qui couvre les six compétences du bloc 1", ancre: "synthese", lien: "Tableau de synthèse" },
+                    { texte: "Une veille régulière et un environnement d'apprentissage personnel", ancre: "veille", lien: "Veille" },
+                    { texte: "Une identité professionnelle visible sur un réseau social professionnel", ancre: "contact", lien: "Contact et LinkedIn" }
+                ]
             },
             {
                 code: "Épreuve E6",
@@ -126,7 +133,11 @@ const PORTFOLIO_DATA = {
                 blocLie: "Bloc 2 (Spécialité SISR)",
                 coefficient: "Coeff. 4",
                 modalite: "Épreuve pratique appuyée sur le dossier professionnel (fiches de réalisation)",
-                description: "Valide les compétences métier de l'option SISR : conception, installation, test, déploiement, exploitation, dépannage et supervision d'une solution d'infrastructure système et réseau."
+                description: "Valide les compétences métier de l'option SISR : conception, installation, test, déploiement, exploitation, dépannage et supervision d'une solution d'infrastructure système et réseau.",
+                attendus: [
+                    { texte: "Deux réalisations qui couvrent ensemble les trois compétences du bloc 2", ancre: "synthese-e6", lien: "Compétences du bloc 2" },
+                    { texte: "Pour chacune : ressources matérielles et logicielles, schémas et documentation", ancre: "realisations", lien: "Fiches des réalisations" }
+                ]
             },
             {
                 code: "Épreuve E7",
@@ -516,7 +527,7 @@ const PORTFOLIO_DATA = {
             resume: "Exploitation quotidienne, support N1/N2, gestion de parc (Microsoft 365, Jamf, Synology), audits de couverture Wi-Fi par sonde, mise en service d'accès FTTH/FTTO avec bascule 4G/5G et déploiement de réseaux de coworkings et équipements de sûreté (2N, Ajax).",
             technologies: ["Cisco Meraki", "Ubiquiti UniFi", "Microsoft 365", "Jamf", "Synology", "FTTO / 5G", "2N / Ajax"],
             blocs: ["Bloc 1", "Bloc 2", "Bloc 3"],
-            competencesValidees: ["B1.1", "B1.2", "B2.3", "B3.3", "B3.4", "B3.5"],
+            competencesValidees: ["B1.1", "B1.2", "B1.5", "B2.3", "B3.3", "B3.4", "B3.5"],
             contexte: "BoucheCousue assure l'infogérance globale de nombreux clients professionnels (startups, grands comptes, espaces de coworking, hôtels et boutiques). Ces organisations dépendent entièrement de la disponibilité de leur accès internet, de leur Wi-Fi et de la réactivité du support technique.",
             besoin: "Maintenir en condition opérationnelle le patrimoine informatique des clients, traiter les incidents rapidement, auditer et optimiser les réseaux Wi-Fi existants, et garantir la continuité de service Internet ainsi que la sécurité physique et logique des locaux.",
             objectifs: [
@@ -575,7 +586,7 @@ const PORTFOLIO_DATA = {
             resume: "Mise en place et exploitation d'un serveur miroir public de distributions Linux (mirror.bakertelekom.fr) : synchronisation automatisée des dépôts officiels via rsync, service web HTTP optimisé pour les téléchargements haut débit et supervision de la bande passante.",
             technologies: ["Linux Debian", "rsync", "Serveur Web HTTP/HTTPS", "Bash / Cron", "Supervision réseau"],
             blocs: ["Bloc 1", "Bloc 2", "Bloc 3"],
-            competencesValidees: ["B1.5", "B2.2", "B2.3", "B3.4"],
+            competencesValidees: ["B1.1", "B1.5", "B2.2", "B2.3", "B3.4"],
             contexte: "Les distributions Linux s'appuient sur un réseau mondial de serveurs miroirs pour distribuer leurs images ISO et leurs paquets logiciels rapidement aux utilisateurs. Disposant d'une infrastructure serveur à haut débit, j'ai souhaité contribuer à la communauté open-source en opérant un miroir public français.",
             besoin: "Fournir un serveur HTTP/HTTPS rapide, fiable et constamment synchronisé avec les dépôts amont (upstream), tout en évitant la saturation disque ou les synchronisations concurrentes.",
             objectifs: [
@@ -626,7 +637,7 @@ const PORTFOLIO_DATA = {
             resume: "Déploiement et administration d'un serveur dédié sous Proxmox VE : virtualisation de machines virtuelles (KVM) et conteneurs (LXC) sous Debian, architecture réseau virtuelle, pare-feu, sauvegardes automatisées et hébergement de mes services web et API.",
             technologies: ["Proxmox VE", "Debian", "Virtualisation KVM/LXC", "Réseau Bridge / NAT", "Sauvegardes", "Pare-feu"],
             blocs: ["Bloc 2", "Bloc 3"],
-            competencesValidees: ["B2.1", "B2.2", "B2.3", "B3.4", "B3.5"],
+            competencesValidees: ["B1.1", "B1.5", "B2.1", "B2.2", "B2.3", "B3.4", "B3.5"],
             contexte: "Pour héberger mes différents projets (bases de données télécoms Portugal Towers et CellularFR, API, services d'expérimentation SISR) de façon isolée et sécurisée, j'ai mis en place une infrastructure de virtualisation sur serveur dédié.",
             besoin: "Mutualiser les ressources matérielles d'un serveur dédié tout en cloisonnant chaque service dans sa propre machine virtuelle ou son propre conteneur, avec une politique de sauvegarde et de sécurité robuste.",
             objectifs: [
@@ -768,7 +779,7 @@ const PORTFOLIO_DATA = {
     // ------------------------------------------------------------------------
     tableauSynthese: [
         {"titre": "Veille technologique : le Wi-Fi 7 (IEEE 802.11be)", "lieu": "Ingetis Paris", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "section-veille", "competences": ["B1.6"]},
-        {"titre": "Portfolio BTS SIO : serveur Go, HTTPS forcé, déploiement continu sur Koyeb", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": null, "competences": ["B1.3", "B1.5", "B1.6"]},
+        {"titre": "Portfolio BTS SIO : serveur Go, puis Cloudflare Workers, HTTPS forcé", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": null, "competences": ["B1.3", "B1.5", "B1.6"]},
         {"titre": "Miroir public de distributions Linux (mirror.bakertelekom.fr, Debian, rsync)", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "real-mirror", "competences": ["B1.1", "B1.5"]},
         {"titre": "Serveur dédié Proxmox VE : virtualisation KVM/LXC, sauvegardes planifiées", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "real-proxmox", "competences": ["B1.1", "B1.5"]},
         {"titre": "Portugal Towers et CellularFR : cartographie des réseaux mobiles 4G/5G", "lieu": "Projet personnel", "periode": "2024 – 2026", "categorie": "Réalisation en cours de formation", "realisationId": "real-telecoms", "competences": ["B1.3", "B1.5"]},
@@ -776,11 +787,11 @@ const PORTFOLIO_DATA = {
         {"titre": "Support N1/N2 et infogérance des clients : tickets, Microsoft 365, Jamf", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.2"]},
         {"titre": "Installation de switchs PoE et de bornes Wi-Fi Meraki / UniFi : VLAN, réseau invité isolé", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": null, "competences": ["B1.1", "B1.5"]},
         {"titre": "Téléphonie sur IP et salles de visioconférence", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": null, "competences": ["B1.2", "B1.5"]},
-        {"titre": "Sûreté IP : caméras, interphones 2N, alarmes Ajax", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": null, "competences": ["B1.1", "B1.5"]},
+        {"titre": "Sûreté IP : caméras, interphones 2N, alarmes Ajax", "lieu": "BoucheCousue", "periode": "2024 – 2025", "categorie": "En milieu professionnel, 1re année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.5"]},
         {"titre": "Réseau LAN et Wi-Fi haute densité du nouveau siège social d'un client (11 000 m², 9 étages, ~900 postes)", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-siege-lan", "competences": ["B1.4", "B1.5"]},
         {"titre": "Liaison L3 inter-sites à 100 Gb/s sur fibre dédiée (Paris – Montreuil)", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-liaison-100g", "competences": ["B1.4", "B1.5"]},
         {"titre": "Audits Wi-Fi sur site : sonde radio, cartes de couverture, plan de fréquences", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.2"]},
-        {"titre": "Réseaux de coworkings : Wi-Fi haute densité et cloisonnement entre entreprises", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": null, "competences": ["B1.1", "B1.5"]},
+        {"titre": "Réseaux de coworkings : Wi-Fi haute densité et cloisonnement entre entreprises", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.5"]},
         {"titre": "Câblage et mise en service de liens FTTO/FTTH avec les opérateurs IELO et Appliwave, secours 4G/5G", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.5"]},
         {"titre": "Support N2 réseau et correction des stratégies Intune de Windows Update", "lieu": "BoucheCousue", "periode": "2025 – 2026", "categorie": "En milieu professionnel, 2e année", "realisationId": "real-infogerance", "competences": ["B1.1", "B1.2"]}
     ],
@@ -959,7 +970,7 @@ const PORTFOLIO_DATA = {
     mentionsLegales: {
         editeur: "Luis Ferreira — Étudiant en BTS SIO option SISR (École Ingetis Paris 5e)",
         contact: "Par message LinkedIn (Luis Ferreira)",
-        hebergeur: "GitHub Pages (GitHub, Inc. — 88 Colin P. Kelly Jr. St, San Francisco, CA 94107, USA) / Koyeb (Koyeb SAS, Paris, France)",
+        hebergeur: "Cloudflare, Inc. — 101 Townsend St, San Francisco, CA 94107, USA (Cloudflare Workers)",
         objet: "Portfolio personnel et pédagogique réalisé dans le cadre des épreuves professionnelles (E5, E6, E7) du BTS Services Informatiques aux Organisations (SIO).",
         donneesPersonnelles: "Ce site ne dépose aucun cookie publicitaire ou de pistage. Le seul stockage local (localStorage) sert à mémoriser votre préférence d'affichage (thème clair ou sombre). Les données saisies dans le formulaire de contact servent exclusivement à répondre à votre message.",
         proprieteIntellectuelle: "L'ensemble des textes, schémas et codes sources de ce portfolio sont la propriété de Luis Ferreira (licence MIT). Les marques citées (Ingetis, BoucheCousue, Cisco Meraki, Ubiquiti, Proxmox) appartiennent à leurs propriétaires respectifs."
