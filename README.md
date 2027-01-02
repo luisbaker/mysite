@@ -67,7 +67,7 @@ Aucun lien ne pointe vers un PDF vide : tant qu'un dossier n'est pas fourni, la 
 
 ## 2. Lancer le site en local ou sur Koyeb (serveur Go)
 
-Le site en ligne, <https://portfolio.bakertelekom.fr>, est servi par Cloudflare Workers (code sur la branche `feat/cloudflare-workers`). Le serveur Go reste utilisable en local ou sur Koyeb.
+Le site en ligne, <https://portfolio.bakertelekom.fr>, est servi par Cloudflare Workers (code dans `workers/portfolio`, publication avec `npx wrangler deploy` depuis ce dossier). Le serveur Go reste utilisable en local ou sur Koyeb.
 
 En local (Go 1.23 ou plus) :
 
