@@ -68,3 +68,7 @@ logs
 # Temporary files
 tmp/
 temp/
+
+# Wrangler (Cloudflare Workers)
+.wrangler/
+.dev.vars*
